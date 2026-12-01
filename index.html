@@ -250,7 +250,7 @@
     <div class="eyebrow">AI Engineer · GenAI &amp; Agentic Systems · Bengaluru, IN</div>
   </div>
   <h1>Building <span class="grad">production GenAI systems</span> — from RAG pipelines to autonomous agents.</h1>
-  <p>I design and ship LLM applications using RAG, agentic workflows, LangGraph, tool calling, and memory — backed by production APIs, databases, and cloud infrastructure. Backend engineering in Java and Python is the foundation underneath.</p>
+  <p>I design and ship LLM applications using RAG, agentic workflows, LangGraph, tool calling, and memory — backed by production APIs, databases, and cloud infrastructure. Backend engineering in Java and Python is the foundation underneath. My depth is in agentic AI system design for production: multi-agent orchestration and MCP tool servers running inside harnesses that manage state, tool access, retries and human-in-the-loop approval gates. I treat reliability and AI governance as architecture, with evals, end-to-end tracing and audit trails, prompt-injection defence and access controls that keep AI behaviour measurable, safe and accountable.</p>
   <div class="hero-links">
     <a class="btn btn-primary" href="#projects">View Projects ↓</a>
     <a class="btn btn-outline" href="https://github.com/kartikeya-dubey" target="_blank" rel="noopener">GitHub ↗</a>
@@ -276,7 +276,7 @@
         <li><strong>Knowledge Search:</strong> production <strong>hybrid RAG pipeline</strong> with an LLM-based query classifier (semantic vs. structured routing), a 3-step schema-grounded validation loop, few-shot confidence-scored metadata extraction, and concurrent KQL pre-filtering with cosine re-ranking over Azure AI Search. Parallelising independent LLM stages cut AI processing time <strong>~9.7s → ~5s</strong>; hallucinations mitigated with sentinel-pattern guards and schema-condensed prompts.</li>
         <li><strong>Speed and cost:</strong> end-to-end response time <strong>25.3s → 11.6s (~54% faster)</strong> using a sliding-window context manager (per-call LLM latency ~1,500ms → ~550ms). Schema condensation cut LLM token spend <strong>80–90%</strong> per call, and TTL-aware schema caching cut metadata fetch latency <strong>~99%</strong>.</li>
         <li><strong>Multi-agent orchestration:</strong> autonomous intent-based tool routing across an iterative refinement loop (tool calls, KQL aggregation, vault search), with an evals implementation, a session state machine enforcing <strong>human-in-the-loop</strong> confirmation gates, and a full trace-event audit trail per turn.</li>
-        <li><strong>MCP server (beta):</strong> built on Azure Functions with dual stdio/HTTP transport, a gRPC-backed attribute-driven tool registry and OAuth 2.0, exposing enterprise search, file access and metadata-mutation tools to AI agents with pre-approved whitelists, audit logs and W3C trace-context propagation.</li>
+        <li><strong>MCP server (GA):</strong> built on Azure Functions with dual stdio/HTTP transport, a gRPC-backed attribute-driven tool registry and OAuth 2.0, exposing enterprise search, file access and metadata-mutation tools to AI agents with pre-approved whitelists, audit logs and W3C trace-context propagation.</li>
         <li><strong>Enterprise AI resiliency:</strong> <strong>100% response reliability</strong> (zero blank responses), LLM API calls reduced 6 → 5 (~500ms saved per request), a typed degradation hierarchy returning HTTP 200 plus telemetry on any AI Search failure, defense-in-depth <strong>Row-Level Security</strong>, and XML-escaped prompt boundaries blocking prompt injection from untrusted content.</li>
       </ul>
     </div>
@@ -329,9 +329,9 @@
         <h3 class="with-icon"><img src="dexai-icon-96.png" alt="DexAI logo">DexAI</h3>
         <p>An agentic personal productivity platform — converts unstructured input into structured, remembered tasks and events. LangGraph agents handle extraction, conversation memory, and multi-channel interaction (web + Telegram), with optional Finance and Fitness modules. Academic scheduling is the initial use case.</p>
         <div class="stack">
-          <span>FastAPI</span><span>React + TS</span><span>LangGraph</span><span>PostgreSQL</span>
+          <span>FastAPI</span><span>React + TS</span><span>LangGraph</span><span>PostgreSQL</span><span>Python</span><span>Tool Calling</span><span>MCP Integration</span><span>AI Reasoning Layer</span><span>AI Classification Layer</span><span>Cache</span>
         </div>
-        <div class="card-footer">Explore implementation <span class="arrow">→</span></div>
+        <div class="card-footer">Explore Project <span class="arrow">→</span></div>
       </a>
 
       <a class="card flagship" href="folio.html">
@@ -339,9 +339,9 @@
         <h3 class="with-icon"><img src="folio-favicon-32.png" alt="Fol.io logo">Fol.io</h3>
         <p>An Instagram-first content library. DM a reel or post to @getfol.io (or paste a link) and Fol.io saves it once, understands the caption and files it into per-user clusters. Event-driven design: Cloudflare Worker webhook, stored inbox, stateless API functions and row-level security.</p>
         <div class="stack">
-          <span>FastAPI</span><span>React + TS</span><span>PostgreSQL + RLS</span><span>Cloudflare Workers</span>
+          <span>FastAPI</span><span>React + TS</span><span>PostgreSQL + RLS</span><span>Cloudflare Workers</span><span>Python</span><span>Meta Integration</span><span>AI Reasoning Layer</span><span>AI Classification Layer</span><span>Cache</span>
         </div>
-        <div class="card-footer">Explore project <span class="arrow">→</span></div>
+        <div class="card-footer">Explore Project <span class="arrow">→</span></div>
       </a>
     </div>
   </div>
