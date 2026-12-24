@@ -1,18 +1,20 @@
 <!doctype html>
 <!--
-  DRAFT: DexAI project page reworked in the visual language of the 8B "Kilnfield" football club template
+  DexAI product page. Visual language adapted from the 8B "Kilnfield" template
   (https://github.com/8bsite/football-club-website-template, MIT). Fonts: Pliant + Reddit Sans (Google Fonts, OFL).
+  Screenshots: synthetic account, production capture of 14 Dec 2026.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DexAI — Kartikeya Dubey</title>
-<meta name="description" content="DexAI turns messy information into tasks, calendar events and reminders, and remembers what matters. Works on the web and in Telegram.">
+<title>DexAI: Your whole day in your pocket</title>
+<meta name="description" content="DexAI turns documents, photos and messages into calendar events and reminders, remembers what matters and installs on your phone like an app. Try it now.">
 <meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://kartikeya-dubey.github.io/dexai.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="DexAI — Kartikeya Dubey">
-<meta property="og:description" content="DexAI turns messy information into tasks, calendar events and reminders, and remembers what matters. Works on the web and in Telegram.">
+<meta property="og:title" content="DexAI: Your whole day in your pocket">
+<meta property="og:description" content="DexAI turns documents, photos and messages into calendar events and reminders, remembers what matters and installs on your phone like an app. Try it now.">
 <meta property="og:url" content="https://kartikeya-dubey.github.io/dexai.html">
 <meta property="og:image" content="https://kartikeya-dubey.github.io/dexai-og.png">
 <meta property="og:image:width" content="1200">
@@ -22,524 +24,513 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="dexai-favicon-32.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="images/dexai/app/overview-390.webp" fetchpriority="high">
 <style>
-/* cyrillic-ext */
-@font-face {
-  font-family: 'Pliant';
-  font-style: normal;
-  font-weight: 700 800;
-  font-stretch: 125%;
-  font-display: swap;
-  src: url(https://fonts.gstatic.com/s/pliant/v1/R70GjyYdl_WLNKb6P3NQcLsvUCb5T2_7jW-792RZ.woff2) format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'Pliant';
-  font-style: normal;
-  font-weight: 700 800;
-  font-stretch: 125%;
-  font-display: swap;
-  src: url(https://fonts.gstatic.com/s/pliant/v1/R70GjyYdl_WLNKb6P3NQcLsvUCb5T2_7jWa792RZ.woff2) format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* greek-ext */
-@font-face {
-  font-family: 'Pliant';
-  font-style: normal;
-  font-weight: 700 800;
-  font-stretch: 125%;
-  font-display: swap;
-  src: url(https://fonts.gstatic.com/s/pliant/v1/R70GjyYdl_WLNKb6P3NQcLsvUCb5T2_7jW6792RZ.woff2) format('woff2');
-  unicode-range: U+1F00-1FFF;
-}
-/* greek */
-@font-face {
-  font-family: 'Pliant';
-  font-style: normal;
-  font-weight: 700 800;
-  font-stretch: 125%;
-  font-display: swap;
-  src: url(https://fonts.gstatic.com/s/pliant/v1/R70GjyYdl_WLNKb6P3NQcLsvUCb5T2_7jWG792RZ.woff2) format('woff2');
-  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-}
 /* latin-ext */
-@font-face {
-  font-family: 'Pliant';
-  font-style: normal;
-  font-weight: 700 800;
-  font-stretch: 125%;
-  font-display: swap;
-  src: url(https://fonts.gstatic.com/s/pliant/v1/R70GjyYdl_WLNKb6P3NQcLsvUCb5T2_7jWy792RZ.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+@font-face{font-family:'Pliant';font-style:normal;font-weight:700 800;font-stretch:125%;font-display:swap;src:url(https://fonts.gstatic.com/s/pliant/v1/R70GjyYdl_WLNKb6P3NQcLsvUCb5T2_7jWy792RZ.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 /* latin */
-@font-face {
-  font-family: 'Pliant';
-  font-style: normal;
-  font-weight: 700 800;
-  font-stretch: 125%;
-  font-display: swap;
-  src: url(https://fonts.gstatic.com/s/pliant/v1/R70GjyYdl_WLNKb6P3NQcLsvUCb5T2_7jWK79w.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Reddit Sans';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url(https://fonts.gstatic.com/s/redditsans/v6/EYq3maFOxq1T_-ETdN7EKQNke5av2g.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
+@font-face{font-family:'Pliant';font-style:normal;font-weight:700 800;font-stretch:125%;font-display:swap;src:url(https://fonts.gstatic.com/s/pliant/v1/R70GjyYdl_WLNKb6P3NQcLsvUCb5T2_7jWK79w.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* latin-ext */
-@font-face {
-  font-family: 'Reddit Sans';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url(https://fonts.gstatic.com/s/redditsans/v6/EYq3maFOxq1T_-ETdN7EKQNle5av2g.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+@font-face{font-family:'Reddit Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://fonts.gstatic.com/s/redditsans/v6/EYq3maFOxq1T_-ETdN7EKQNle5av2g.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 /* latin */
-@font-face {
-  font-family: 'Reddit Sans';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url(https://fonts.gstatic.com/s/redditsans/v6/EYq3maFOxq1T_-ETdN7EKQNre5Y.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
+@font-face{font-family:'Reddit Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(https://fonts.gstatic.com/s/redditsans/v6/EYq3maFOxq1T_-ETdN7EKQNre5Y.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 </style>
 <style>
 :root{
   --ink:#141414; --orange:#ff4d1f; --cream:#ece6d8; --paper:#f6f3ec; --mute:#5c5a55; --mute2:#a7a194;
   --f1:"Pliant","Arial Black",Arial,sans-serif; --f2:"Reddit Sans",Arial,sans-serif;
-  --pad:clamp(18px,4.4vw,64px); --gap:clamp(88px,11vw,160px);
+  --pad:clamp(20px,5vw,72px); --gap:clamp(72px,9vw,128px); --max:1180px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--f2);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--f2);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
-.disp,.fcard h3,.step h3,.ph h3,.stack b,.marquee span,.brand,.rows div,.pl,.mark{word-spacing:.14em}
-.disp{font-family:var(--f1);font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.04em;line-height:.9}
+h1,h2,h3,.brand,summary{font-family:var(--f1);font-weight:800;margin:0;text-wrap:balance;word-spacing:.12em}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+section{position:relative;padding:var(--gap) var(--pad);background:var(--bg);color:var(--fg)}
+.wrap{max-width:var(--max);margin:0 auto}
+.on-ink{--bg:var(--ink);--fg:var(--cream);--soft:var(--mute2);--line:rgba(236,230,216,.18)}
+.on-cream{--bg:var(--cream);--fg:var(--ink);--soft:var(--mute);--line:rgba(20,20,20,.16)}
+.on-paper{--bg:var(--paper);--fg:var(--ink);--soft:var(--mute);--line:rgba(20,20,20,.14)}
+.on-orange{--bg:var(--orange);--fg:var(--ink);--soft:rgba(20,20,20,.78);--line:rgba(20,20,20,.28)}
+.eyebrow{font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;margin:0 0 16px;color:var(--soft)}
+.on-ink .eyebrow{color:var(--orange)}.on-cream .eyebrow{color:#c93a12}
+.h2{font-size:clamp(34px,5vw,64px);line-height:1.04;letter-spacing:-.025em;margin-bottom:20px}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:56ch;margin:0}
 
-/* ---------- sections & colour fields */
-section{position:relative;overflow-x:clip;padding:var(--gap) var(--pad);background:var(--bg);color:var(--fg)}
-.on-ink{--bg:var(--ink);--fg:var(--cream);--soft:var(--mute2);--line:rgba(236,230,216,.18);--card:#1f1f1e}
-.on-cream{--bg:var(--cream);--fg:var(--ink);--soft:var(--mute);--line:rgba(20,20,20,.16);--card:var(--paper)}
-.on-paper{--bg:var(--paper);--fg:var(--ink);--soft:var(--mute);--line:rgba(20,20,20,.14);--card:var(--cream)}
-.on-orange{--bg:var(--orange);--fg:var(--ink);--soft:rgba(20,20,20,.72);--line:rgba(20,20,20,.28);--card:#ff6a40}
-.eyebrow{font-weight:700;font-size:14px;color:var(--soft);margin:0 0 18px}
-.h2{font-size:clamp(46px,8.2vw,128px);margin:0 0 clamp(28px,4vw,56px);display:block}
-.h2 span{display:block}
-.lead{font-size:clamp(18px,1.5vw,22px);color:var(--soft);max-width:60ch;margin:0}
-
-/* ---------- buttons (pill + round arrow) */
-.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:6px 6px 6px 24px;border-radius:999px;font-weight:700;font-size:16px;line-height:1;text-decoration:none;background:var(--orange);color:var(--ink);transition:transform .3s,box-shadow .3s}
-.btn i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--cream);font-style:normal;font-size:16px;transition:transform .3s}
-.btn:hover{transform:translateY(-2px)} .btn:hover i{transform:rotate(45deg)}
-.btn.dark{background:var(--ink);color:var(--cream)} .btn.dark i{background:var(--orange);color:var(--ink)}
-.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:6px 6px 6px 24px;border-radius:999px;font-weight:700;font-size:16px;line-height:1;text-decoration:none;background:var(--orange);color:var(--ink);transition:transform .25s,box-shadow .25s;white-space:nowrap;border:0;cursor:pointer;font-family:inherit}
+.btn i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--cream);font-style:normal;transition:transform .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,77,31,.35)}.btn:hover i{transform:translateX(3px)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px currentColor}
 .btn.ghost i{background:currentColor;color:var(--bg)}
+.btn.big{min-height:64px;font-size:19px;padding-left:30px}.btn.big i{width:50px;height:50px}
 .link{font-weight:700;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:3px}
-.tag{display:inline-flex;align-items:center;min-height:30px;padding:4px 13px;border:1.5px solid currentColor;border-radius:999px;font-size:14px;font-weight:500}
+.ctas{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
 
-/* ---------- nav */
-nav{position:fixed;z-index:50;top:10px;left:50%;transform:translate(-50%,0);width:min(1180px,calc(100% - 20px));display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 12px 10px 20px;border-radius:999px;background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px rgba(20,20,20,.12);transition:transform .45s cubic-bezier(.6,0,.2,1)}
-nav.hide{transform:translate(-50%,-140%)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f1);font-weight:800;font-stretch:125%;font-size:19px;letter-spacing:-.02em;text-transform:uppercase}
-.brand img{width:36px;height:36px;border-radius:10px}
+/* nav: always visible, with scroll progress */
+nav{position:fixed;z-index:60;top:10px;left:50%;transform:translateX(-50%);width:min(var(--max),calc(100% - 20px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(246,243,236,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 0 0 1px rgba(20,20,20,.12),0 10px 30px rgba(0,0,0,.18);overflow:hidden}
+nav .prog{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--orange);transform-origin:left;transform:scaleX(0)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:19px;letter-spacing:-.01em}
+.brand img{width:34px;height:34px;border-radius:9px}
 .nav-links{display:flex;gap:22px;font-weight:600;font-size:15px}
-.nav-links a{text-decoration:none}
-.nav-links a:hover{color:var(--orange)}
-nav .btn{min-height:44px;padding-left:20px;font-size:15px} nav .btn i{width:34px;height:34px}
-@media(max-width:900px){.nav-links{display:none}}
+.nav-links a{text-decoration:none}.nav-links a:hover{color:#c93a12}
+.nav-cta{display:flex;align-items:center;gap:8px}
+nav .btn{min-height:44px;padding-left:20px;font-size:15px}nav .btn i{width:34px;height:34px}
+nav .btn.ghost{padding:0 16px;font-size:14px}
+@media(max-width:1120px){.nav-links{display:none}}
+@media(max-width:820px){nav .btn.ghost{display:none}}
 
-/* ---------- opening */
-#opening{padding-top:130px;padding-bottom:clamp(56px,7vw,100px)}
-.op-grid{display:grid;grid-template-columns:minmax(0,.32fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
-.op-meta{color:var(--soft);font-weight:700;font-size:14px;line-height:1.4}
-.op-meta b{display:block;color:var(--cream);margin-bottom:6px}
-.op-h1{font-family:var(--f1);font-weight:800;font-stretch:125%;font-size:clamp(28px,4.1vw,64px);line-height:1.04;letter-spacing:-.025em;margin:0 0 32px}
-.op-h1 em{font-style:normal;color:var(--orange)}
-.op-p{color:var(--soft);max-width:62ch;margin:0 0 14px}
-.op-cta{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:30px}
-.hero-shot{margin-top:clamp(48px,6vw,88px);margin-bottom:calc(var(--gap) * -.45);position:relative;z-index:2;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);border:1px solid rgba(236,230,216,.14);background:#000}
-.hero-shot img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.chrome{display:flex;gap:7px;align-items:center;padding:11px 16px;background:#1d1d1c;border-bottom:1px solid rgba(236,230,216,.1)}
-.chrome i{width:11px;height:11px;border-radius:50%;background:#3b3b39}
-.chrome span{margin-left:12px;font-size:12px;color:var(--mute2)}
-@media(max-width:900px){.op-grid{grid-template-columns:1fr}}
+/* ---------- phone frame */
+.phone{position:relative;aspect-ratio:390/844;background:#000;border-radius:clamp(28px,3.4vw,44px);padding:clamp(6px,.8vw,10px);box-shadow:0 0 0 2px #2b2b2a,0 40px 90px rgba(0,0,0,.55)}
+.phone::before{content:"";position:absolute;z-index:3;top:clamp(10px,1.3vw,16px);left:50%;transform:translateX(-50%);width:26%;height:clamp(10px,1.4vw,18px);background:#000;border-radius:99px}
+.screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:clamp(22px,2.7vw,35px);background:#0b0b14}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .6s ease}
+.screen img.on{opacity:1}
 
-/* ---------- marquee */
-.band{background:var(--orange);color:var(--ink);padding:24px 0 26px;overflow:hidden}
-.marquee{display:flex;gap:14px;width:max-content;animation:slide 60s linear infinite}
-.band:hover .marquee{animation-play-state:paused}
-.marquee span{flex:none;font-family:var(--f1);font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;font-size:clamp(18px,2vw,28px);padding:12px 26px;border:2px solid var(--ink);border-radius:999px}
-@keyframes slide{to{transform:translateX(-50%)}}
+/* ---------- hero */
+#hero{padding-top:clamp(112px,12vw,150px);padding-bottom:clamp(56px,7vw,100px);overflow:hidden}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none;transition:background-color .9s ease}
+#hero .g1{width:520px;height:520px;right:-6%;top:6%;background:#7c4dff}
+#hero .g2{width:380px;height:380px;right:22%;bottom:-8%;background:var(--orange);opacity:.35}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.8fr);gap:clamp(24px,5vw,80px);align-items:center}
+.hero-copy h1{font-size:clamp(42px,6.2vw,88px);line-height:1;letter-spacing:-.03em;margin-bottom:24px}
+.hero-copy h1 em{font-style:normal;color:var(--orange)}
+.hero-copy .lead{margin-bottom:32px}
+.fine{margin:18px 0 0;font-size:14px;color:var(--soft)}
+.stage{position:relative;display:grid;place-items:center;perspective:1200px}
+#tilt{width:min(300px,62vw);transition:transform .15s ease-out;transform-style:preserve-3d}
+.chip{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:16px;background:rgba(246,243,236,.96);color:var(--ink);font-weight:600;font-size:14px;line-height:1.25;box-shadow:0 16px 40px rgba(0,0,0,.4);max-width:230px}
+.chip b{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--cream);font-size:17px}
+.chip small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
+.chip.c1{left:-2%;top:12%}.chip.c2{right:-4%;top:46%}.chip.c3{left:0;bottom:8%}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}.stage{margin-top:20px}.chip.c1{left:2%}.chip.c2{right:2%}.chip.c3{left:2%}}
+@media(max-width:520px){.chip{font-size:12.5px;padding:8px 12px 8px 9px;max-width:170px}.chip b{width:28px;height:28px;font-size:14px}.chip small{display:none}}
 
-/* ---------- feature cards */
-.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.fcard{position:relative;border-radius:var(--r,18px);padding:28px 26px 30px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;background:var(--ink);color:var(--cream);overflow:hidden;transition:transform .35s}
-.fcard:hover{transform:translateY(-6px) rotate(-.6deg)}
-.fcard:nth-child(3n+2){background:var(--orange);color:var(--ink)}
-.fcard:nth-child(3n+3){background:var(--cream);color:var(--ink)}
-.fcard .n{font-family:var(--f1);font-weight:800;font-stretch:125%;font-size:15px;opacity:.7}
-.fcard h3{font-family:var(--f1);font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.025em;line-height:1;font-size:clamp(22px,2vw,28px);margin:34px 0 12px}
-.fcard p{margin:0;font-size:15.5px;opacity:.82}
-@media(max-width:1000px){.fgrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.fgrid{grid-template-columns:1fr}}
+.strip{background:var(--orange);color:var(--ink);padding:18px 0;overflow:hidden;transform:rotate(-1.2deg);margin:-14px -10px 0;position:relative;z-index:3}
+.tick{display:flex;gap:44px;width:max-content;font-family:var(--f1);font-weight:800;font-size:clamp(18px,2.2vw,28px);word-spacing:.12em;white-space:nowrap}
+.tick span::after{content:"✦";margin-left:44px}
+@media(prefers-reduced-motion:no-preference){.tick{animation:slide 38s linear infinite}@keyframes slide{to{transform:translateX(-50%)}}}
 
-/* ---------- tour */
-.tour-head{background:var(--ink);color:var(--cream);padding-bottom:calc(var(--gap) * .5)}
-.tour-h{font-size:clamp(60px,13.5vw,230px)}
-.fx{padding-top:calc(var(--gap) * .7);padding-bottom:calc(var(--gap) * .7)}
-.fx-word{font-size:clamp(34px,11.2vw,190px);margin:0 0 clamp(24px,3vw,44px);display:flex;justify-content:flex-start;gap:0;white-space:nowrap;overflow:hidden;padding-bottom:.06em}
-.fx-word .out{color:transparent;-webkit-text-stroke:2px var(--fg)}
-.fx-media,.fx-text{min-width:0}
-.fx-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4.4vw,72px);align-items:center}
-.fx.flip .fx-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
-.fx.flip .fx-media{order:2}
-.fx-text h3{font-family:var(--f1);font-weight:700;font-stretch:125%;font-size:clamp(25px,2.7vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px}
-.fx-text p{margin:0 0 20px;color:var(--soft)}
-.fx-text ul{list-style:none;padding:0;margin:0;display:grid;gap:0}
-.fx-text li{padding:14px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--soft)}
-.fx-text li b{color:var(--fg);font-weight:700}
-.badge{display:inline-block;margin-left:10px;padding:3px 12px;border-radius:999px;background:var(--ink);color:var(--orange);font-size:13px;font-weight:700}
-@media(max-width:900px){.fx-grid,.fx.flip .fx-grid{grid-template-columns:minmax(0,1fr)}.fx.flip .fx-media{order:0}}
-
-/* carousel */
-.car-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-size:13.5px;color:var(--soft)}
-.car-top b{color:var(--fg)}
-.seg{display:inline-flex;padding:4px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line)}
-.seg button{font:700 13.5px var(--f2);border:0;background:none;color:inherit;padding:8px 18px;border-radius:999px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
-.stage{position:relative}
-.track{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px}
-.track::-webkit-scrollbar{display:none}
-.track[hidden]{display:none}
-.slide{margin:0;flex:none;scroll-snap-align:start;cursor:zoom-in}
-.slide img{display:block;width:100%;height:auto;object-fit:contain;border-radius:14px;background:#000;box-shadow:0 0 0 1px var(--line),0 18px 40px rgba(0,0,0,.25)}
-.slide figcaption{margin-top:10px;font-size:13.5px;font-weight:600;color:var(--soft)}
-.track.desktop .slide{width:100%}
-.track.desktop .slide img{aspect-ratio:16/9}
-.track.mobile{justify-content:flex-start;gap:20px;padding:4px 2px 8px}
-.track.mobile .slide{width:clamp(200px,17vw,250px)}
-.track.mobile .slide img{aspect-ratio:390/844;border-radius:26px;border:6px solid #000}
-.car-btn{position:absolute;top:calc(50% - 22px);width:44px;height:44px;border-radius:50%;border:0;background:var(--fg);color:var(--bg);font-size:22px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:2}
-.car-btn.prev{left:-14px}.car-btn.next{right:-14px}
-.car-btn:disabled{opacity:0;pointer-events:none}
-.dots{display:flex;gap:8px;justify-content:center;margin-top:14px}
-.dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer}
-.dots button[aria-current=true]{width:26px;border-radius:99px;background:var(--fg)}
-.soon{border-radius:18px;padding:clamp(28px,4vw,56px);background:var(--ink);color:var(--cream)}
-.soon .disp{font-size:clamp(40px,6vw,96px);color:var(--orange);display:block;margin-bottom:12px}
-
-/* ---------- principles (promises) */
-#principles .pl{font-family:var(--f1);font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.04em;line-height:.95;font-size:clamp(40px,9vw,150px);padding:clamp(14px,2vw,30px) 0;border-top:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:24px}
-#principles .pl:last-of-type{border-bottom:2px solid var(--ink)}
-#principles .pl span{background:linear-gradient(var(--ink),var(--ink)) no-repeat left/0% 100%;color:var(--ink);padding-right:.15em}
-#principles .pl small{font-family:var(--f2);font-stretch:100%;text-transform:none;letter-spacing:0;font-weight:500;font-size:16px;line-height:1.35;max-width:26ch;text-align:right}
-@media(max-width:700px){.h2{font-size:clamp(38px,10.6vw,80px)}#contact .rows{margin-left:0;margin-right:0}#contact .rows div{white-space:normal;font-size:clamp(34px,11vw,80px);animation:none!important;transform:none!important}#principles .pl{flex-direction:column;align-items:flex-start;font-size:clamp(28px,8vw,56px)}#principles .pl span{max-width:100%}.tour-h{font-size:clamp(44px,12vw,100px)}#principles .pl small{text-align:left}}
-
-/* ---------- how it works */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2vw,32px)}
-.step{border-top:2px solid var(--line);padding-top:22px}
-.step .num{font-family:var(--f1);font-weight:800;font-stretch:125%;font-size:clamp(96px,11vw,176px);line-height:.8;letter-spacing:-.05em;color:var(--orange);margin-bottom:18px}
-.step h3{font-family:var(--f1);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:clamp(20px,1.7vw,24px);letter-spacing:-.01em;line-height:1.1;margin:0 0 10px}
-.step p{margin:0;color:var(--soft);font-size:15.5px}
-.step small{display:block;margin-top:12px;color:var(--fg);font-weight:600;font-size:13.5px}
-@media(max-width:1000px){.steps{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.steps{grid-template-columns:1fr}}
-
-/* ---------- stack */
-.stack{display:grid;grid-template-columns:repeat(2,1fr);column-gap:clamp(24px,5vw,80px)}
-.stack div{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid var(--line)}
-.stack b{font-family:var(--f1);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:15px;letter-spacing:-.01em}
-.stack span{text-align:right;color:var(--soft);font-size:15.5px}
-@media(max-width:800px){.stack{grid-template-columns:1fr}}
-
-/* ---------- challenges (faq) */
-.faq{max-width:980px}
-details{border-top:1.5px solid var(--ink)}
-details:last-child{border-bottom:1.5px solid var(--ink)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;font-family:var(--f1);font-weight:700;font-stretch:125%;font-size:clamp(19px,2vw,28px);letter-spacing:-.015em;line-height:1.1}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--cream);font:400 24px var(--f2);transition:transform .3s}
-details[open] summary::after{transform:rotate(45deg);background:var(--orange);color:var(--ink)}
-details p{margin:0 0 26px;max-width:62ch;color:var(--mute)}
-
-.dev-note{margin:clamp(28px,4vw,48px) 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;font-weight:500}
-
-/* ---------- timeline */
-.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--pad) 18px;margin:0 calc(var(--pad) * -1);scrollbar-width:thin}
-.ph{flex:none;width:clamp(260px,26vw,340px);scroll-snap-align:start;position:relative;border-radius:18px;padding:26px 24px 28px;min-height:300px;background:var(--card);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
-.ph .big{position:absolute;top:-6px;left:10px;font-family:var(--f1);font-weight:800;font-stretch:125%;font-size:150px;line-height:.9;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--mute2);opacity:.55}
-.ph h3{position:relative;font-family:var(--f1);font-weight:800;font-stretch:125%;text-transform:uppercase;font-size:20px;letter-spacing:-.01em;line-height:1.1;margin:0 0 8px}
-.ph p{position:relative;margin:0;color:var(--soft);font-size:15.5px}
-.ph.now{background:var(--orange);color:var(--ink)} .ph.now p{color:var(--ink)} .ph.now .big{-webkit-text-stroke-color:var(--ink)}
-
-/* ---------- contact + footer */
-#contact{overflow:hidden;padding-bottom:calc(var(--gap) * .6)}
-.rows{display:grid;gap:.04em;margin:0 calc(var(--pad) * -1) clamp(36px,5vw,70px)}
-.rows div{white-space:nowrap;font-family:var(--f1);font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.045em;line-height:.9;font-size:clamp(46px,9.5vw,150px)}
-.rows div:nth-child(1){color:var(--cream)}.rows div:nth-child(2){color:var(--orange)}.rows div:nth-child(3){color:transparent;-webkit-text-stroke:2px var(--cream)}
-footer{background:var(--ink);color:var(--cream);padding:0 var(--pad) 28px;overflow:hidden}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;padding:28px 0;border-top:1px solid rgba(236,230,216,.18);font-size:14px;color:var(--mute2)}
-.foot a{text-decoration:none;margin-right:18px}.foot a:hover{color:var(--orange)}
-.mark{display:block;font-family:var(--f1);font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.05em;line-height:.8;font-size:clamp(70px,24vw,380px);color:var(--cream);white-space:nowrap;margin:20px 0 0}
-
-/* ---------- lightbox */
-dialog.lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh;overflow:visible}
-dialog.lb::backdrop{background:rgba(10,10,10,.86)}
-dialog.lb img{max-width:94vw;max-height:84vh;border-radius:14px}
-.lb-cap{margin-top:10px;text-align:center;color:var(--cream);font-weight:600;font-size:14px}
-
-/* ---------- scroll-driven motion (Chrome/Edge/Safari; static elsewhere) */
-@supports (animation-timeline:view()){
-  @media(prefers-reduced-motion:no-preference){
-    .hero-shot{animation:open linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
-    @keyframes open{from{clip-path:inset(38% 4% 0 4% round 18px);transform:translateY(40px)}to{clip-path:inset(0 0 0 0 round 18px);transform:none}}
-    .fx-word span:first-child{animation:fromL linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
-    .fx-word span:last-child{animation:fromR linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
-    @keyframes fromL{from{transform:translateX(-22%);opacity:0}to{transform:none;opacity:1}}
-    @keyframes fromR{from{transform:translateX(22%);opacity:0}to{transform:none;opacity:1}}
-    .h2 span:nth-child(odd){animation:fromL linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
-    .h2 span:nth-child(even){animation:fromR linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
-    #principles .pl span{animation:sweep linear both;animation-timeline:view();animation-range:cover 18% cover 52%}
-    @keyframes sweep{0%{background-size:0% 100%;color:var(--ink)}55%{background-size:100% 100%;color:var(--cream)}100%{background-size:100% 100%;color:var(--cream)}}
-    .rows div:nth-child(odd){animation:driftL linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
-    .rows div:nth-child(even){animation:driftR linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
-    @keyframes driftL{from{transform:translateX(12%)}to{transform:translateX(-20%)}}
-    @keyframes driftR{from{transform:translateX(-26%)}to{transform:translateX(8%)}}
-    .fcard,.step,.ph{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
-    @keyframes rise{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
-  }
+/* hero entrance + spotlight cards */
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+.w>span{display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+  .w>span{transform:translateY(110%);animation:wrise .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.09s + .15s)}
+  @keyframes wrise{to{transform:none}}
+  .hero-copy .lead,.hero-copy .ctas,.hero-copy .fine,.hero-copy .eyebrow{opacity:0;animation:fade .9s ease forwards;animation-delay:.9s}
+  .hero-copy .eyebrow{animation-delay:.05s}
+  @keyframes fade{to{opacity:1}}
+  .stage{opacity:0;transform:translateY(60px) scale(.94);animation:stagein 1.2s cubic-bezier(.2,.8,.2,1) .35s forwards}
+  @keyframes stagein{to{opacity:1;transform:none}}
+  .glow{animation:drift 14s ease-in-out infinite alternate}
+  @keyframes drift{to{translate:-40px 30px}}
 }
-@media(prefers-reduced-motion:reduce){.marquee{animation:none}html{scroll-behavior:auto}}
+.spot{position:relative;overflow:hidden}
+.spot::after{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,77,31,.22),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.spot:hover::after{opacity:1}
+
+/* ---------- pinned tour */
+#tour{padding-bottom:calc(var(--gap) * .6)}
+.tour-head{margin-bottom:clamp(24px,4vw,56px)}
+.tour{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(24px,6vw,96px);align-items:start}
+.pin{position:sticky;top:clamp(84px,12vh,120px);display:grid;place-items:center;height:min(78vh,700px)}
+.pin .glow{width:420px;height:420px;opacity:.5;top:50%;left:50%;translate:-50% -50%}
+.pin .phone{height:min(74vh,660px);width:auto;position:relative}
+.steps{padding-bottom:12vh}
+.stp{min-height:72vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .5s,transform .5s;transform:translateX(10px)}
+.stp.act{opacity:1;transform:none}
+.stp .n{font-family:var(--f1);font-weight:800;color:var(--orange);font-size:15px;margin-bottom:10px}
+.stp h3{font-size:clamp(28px,3.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin-bottom:14px}
+.stp p{margin:0 0 18px;color:var(--soft);max-width:44ch}
+.stp ul{list-style:none;margin:0;padding:0;max-width:44ch}
+.stp li{padding:11px 0 11px 28px;border-top:1px solid var(--line);position:relative;font-size:16px}
+.stp li::before{content:"";position:absolute;left:4px;top:21px;width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.stp .inl{display:none}
+@media(max-width:860px){
+  .tour{grid-template-columns:1fr}.pin{display:none}
+  .stp{min-height:0;opacity:1;transform:none;padding:0 0 56px}
+  .stp .inl{display:block;width:min(230px,62vw);margin:0 0 22px}
+  .stp .inl .phone{width:100%}
+}
+
+/* ---------- install moment */
+#install{overflow:hidden}
+.inst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(28px,6vw,96px);align-items:center}
+.osteps{list-style:none;padding:0;margin:32px 0 28px;display:grid;gap:0;counter-reset:s}
+.osteps li{counter-increment:s;padding:16px 0 16px 56px;border-top:1.5px solid var(--line);position:relative;font-size:17px}
+.osteps li::before{content:counter(s);position:absolute;left:0;top:12px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--orange);display:grid;place-items:center;font:800 16px var(--f1)}
+.osteps li span{display:block;font-size:14.5px;color:rgba(20,20,20,.72)}
+.demo{display:grid;place-items:center}
+.demo .phone{width:min(270px,66vw)}
+.home{position:absolute;inset:0;background:linear-gradient(160deg,#3a2f6e,#141428 55%,#0e0e1a);padding:56px 18px 0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:62px;gap:20px 10px}
+.home i{display:block;width:100%;aspect-ratio:1;border-radius:22%;background:rgba(255,255,255,.12)}
+.home .dx{position:relative;width:100%;aspect-ratio:1;border-radius:22%;overflow:hidden;opacity:0;transform:scale(.2);transition:opacity .3s,transform .6s cubic-bezier(.3,1.6,.5,1)}
+.home .dx img{width:100%;height:100%;object-fit:cover;position:static;opacity:1}
+.home .lbl{position:absolute;color:#fff;font-size:10px;font-weight:600;text-align:center;opacity:0;transition:opacity .4s .3s}
+.sheet{position:absolute;left:8px;right:8px;bottom:8px;border-radius:20px;background:#f6f3ec;color:var(--ink);padding:14px 16px;transform:translateY(120%);transition:transform .55s cubic-bezier(.2,.9,.3,1);z-index:2;font-size:13px;font-weight:600}
+.sheet div{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sheet img{width:34px;height:34px;border-radius:9px}
+.sheet u{display:block;text-align:center;text-decoration:none;background:var(--orange);color:var(--ink);padding:9px;border-radius:12px;font-weight:700}
+.launch{position:absolute;inset:0;z-index:3;overflow:hidden;clip-path:circle(0% at 22% 26%);transition:clip-path .9s cubic-bezier(.6,0,.2,1)}
+.launch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:1}
+.demo[data-s="1"] .sheet{transform:none}
+.demo[data-s="2"] .home .dx,.demo[data-s="3"] .home .dx{opacity:1;transform:none}
+.demo[data-s="2"] .home .lbl,.demo[data-s="3"] .home .lbl{opacity:1}
+.demo[data-s="3"] .launch{clip-path:circle(150% at 22% 26%)}
+.replay{margin-top:18px;background:none;border:0;color:var(--ink);font:700 14px var(--f2);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:860px){.inst{grid-template-columns:1fr}}
+
+/* ---------- laptop */
+#laptop{overflow:hidden}
+.lp-head{text-align:center;margin:0 auto clamp(28px,4vw,48px)}
+.lp-head .lead{margin:0 auto}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.tabs button{font:700 14px var(--f2);border:0;border-radius:999px;padding:10px 20px;background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-pressed=true]{background:var(--fg);color:var(--bg);box-shadow:none}
+.lp-wrap{perspective:1600px;max-width:980px;margin:0 auto}
+#lp{transform-origin:50% 100%;transform:rotateX(22deg) translateY(30px);opacity:.4;will-change:transform}
+.lp-lid{border-radius:18px 18px 6px 6px;background:#000;padding:clamp(8px,1.2vw,14px);box-shadow:0 0 0 2px #333,0 40px 90px rgba(20,20,20,.35)}
+.lp-screen{position:relative;aspect-ratio:1440/920;border-radius:8px;overflow:hidden;background:#0b0b14}
+.lp-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.lp-screen img.on{opacity:1}
+.lp-base{height:clamp(10px,1.6vw,18px);margin:0 -4%;border-radius:0 0 18px 18px;background:linear-gradient(#cfc9bb,#a59f90);position:relative}
+.lp-base::after{content:"";position:absolute;left:50%;top:0;translate:-50% 0;width:16%;height:55%;background:#8f897b;border-radius:0 0 10px 10px}
+
+/* ---------- extras */
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.more div{padding:26px;border-radius:18px;background:var(--paper);transition:transform .3s}
+.more div:hover{transform:translateY(-5px)}
+.more .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--ink);color:var(--cream);font-size:21px;margin-bottom:16px}
+.more h3{font-size:20px;letter-spacing:-.01em;margin-bottom:8px}
+.more p{margin:0;font-size:15.5px;color:var(--mute)}
+.more .inv{background:var(--ink);color:var(--cream)}.more .inv p{color:var(--mute2)}.more .inv .ic{background:var(--orange);color:var(--ink)}
+.pill{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--orange);color:var(--ink);font:700 12px var(--f2);vertical-align:middle;word-spacing:0}
+@media(max-width:900px){.more{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.more{grid-template-columns:1fr}}
+
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.trust div{padding:28px 26px;border-radius:18px;background:var(--cream)}
+.trust h3{font-size:22px;letter-spacing:-.01em;margin-bottom:10px}
+.trust p{margin:0;color:var(--mute);font-size:16px}
+@media(max-width:860px){.trust{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:900px;margin-top:36px}
+details{border-top:1.5px solid var(--ink)}details:last-child{border-bottom:1.5px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:700;font-size:clamp(18px,1.9vw,24px);letter-spacing:-.01em;line-height:1.2}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--cream);font:400 24px var(--f2);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg);background:var(--orange);color:var(--ink)}
+details p{margin:0 0 24px;max-width:62ch;color:var(--mute)}
+
+/* final CTA + contact */
+#final{overflow:hidden;text-align:center}
+#final .g1{width:600px;height:600px;left:50%;top:50%;translate:-50% -50%;background:#7c4dff;opacity:.35}
+#final .wrap{position:relative}
+#final h2{font-size:clamp(40px,7vw,100px);line-height:1;letter-spacing:-.03em;margin:0 auto 24px;max-width:14ch}
+#final h2 em{font-style:normal;color:var(--orange)}
+#final .lead{margin:0 auto 34px}
+#final .ctas{justify-content:center}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:clamp(56px,7vw,96px) auto 0;max-width:900px;text-align:left}
+.who div{padding:30px 28px;border-radius:20px;border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;gap:14px;background:rgba(20,20,20,.5)}
+.who h3{font-size:26px;letter-spacing:-.015em}
+.who p{margin:0 0 6px;font-size:16px;color:var(--soft);flex:1}
+@media(max-width:760px){.who{grid-template-columns:1fr}}
+footer{background:var(--ink);color:var(--mute2);padding:26px var(--pad) 30px;border-top:1px solid rgba(236,230,216,.14)}
+.foot{max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;font-size:14px}
+.foot a{text-decoration:none;margin-left:20px}.foot a:first-child{margin-left:0}.foot a:hover{color:var(--orange)}
+.foot a.try{color:var(--orange);font-weight:700}
+
+/* motion */
+@media(prefers-reduced-motion:no-preference){
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  .chip{animation:bob 5s ease-in-out infinite}.chip.c2{animation-delay:-1.6s}.chip.c3{animation-delay:-3.2s}
+  @keyframes bob{50%{translate:0 -10px}}
+  .btn.pulse{animation:ring 2.6s infinite}
+  @keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,77,31,.55)}70%,100%{box-shadow:0 0 0 16px rgba(255,77,31,0)}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#lp{transform:none!important;opacity:1!important}.launch,.sheet,.home .dx,.screen img{transition:none}}
 </style>
 </head>
 <body>
 
-<nav id="nav">
-  <a class="brand" href="#top"><img src="dexai-icon-96.png" alt="">DexAI</a>
-  <div class="nav-links"><a href="#features">Features</a><a href="#tour">Tour</a><a href="#how">How it works</a><a href="#challenges">Reliability</a><a href="#timeline">Timeline</a><a href="index.html">← Projects</a></div>
-  <a class="btn dark" href="https://dex-ai-roan.vercel.app/register" target="_blank" rel="noopener">Try it live <i>↗</i></a>
+<nav aria-label="Main">
+  <a class="brand" href="#top"><img src="dexai-icon-96.png" width="34" height="34" alt="">DexAI</a>
+  <div class="nav-links"><a href="#tour">Tour</a><a href="#install">Install</a><a href="#laptop">On a laptop</a><a href="#faq">FAQ</a></div>
+  <div class="nav-cta">
+    <a class="btn ghost" href="#contact-dev" data-dev>Contact developer</a>
+    <a class="btn ghost" href="#contact-sales" data-sales>Talk to sales</a>
+    <a class="btn pulse" href="https://dex-ai-roan.vercel.app/register" target="_blank" rel="noopener">Try DexAI now <i aria-hidden="true">↗</i></a>
+  </div>
+  <span class="prog" id="prog" aria-hidden="true"></span>
 </nav>
 
 <main id="top">
-<!-- ================= OPENING -->
-<section id="opening" class="on-ink">
-  <div class="op-grid">
-    <div class="op-meta"><b>Live · Always improving</b>Web app · Phone · Telegram<br>Built by Kartikeya Dubey</div>
-    <div>
-      <h1 class="op-h1">DexAI turns <em>messy information</em> into things done. Documents, conversations and messages become tasks, calendar events, reminders and a memory that sticks.</h1>
-      <p class="op-p">It works on the web, as an app on your phone, and in Telegram, so your assistant is wherever you are.</p>
-      <p class="op-p">Our principle: an assistant should not stop at answering. It should understand your context, use the right tools and get the work done.</p>
-      <div class="op-cta">
-        <a class="btn" href="https://dex-ai-roan.vercel.app/register" target="_blank" rel="noopener">Try DexAI now <i>↗</i></a>
-        <a class="link" href="#tour">Take product tour</a>
+
+<!-- HERO -->
+<section id="hero" class="on-ink">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Install it. Open it. Done.</p>
+      <h1 id="h1">Your whole day, <em>in your pocket.</em></h1>
+      <p class="lead">Drop in a timetable, a photo or a message. DexAI turns it into calendar events and reminders, remembers what matters and keeps you on time. It installs on your phone like an app.</p>
+      <div class="ctas">
+        <a class="btn big" href="https://dex-ai-roan.vercel.app/register" target="_blank" rel="noopener">Try DexAI now <i aria-hidden="true">↗</i></a>
+        <a class="btn ghost big" href="#contact-sales" data-sales>Talk to sales <i aria-hidden="true">→</i></a>
       </div>
+      <p class="fine">Already have an account? <a class="link" href="https://dex-ai-roan.vercel.app/login" target="_blank" rel="noopener">Sign in</a></p>
+    </div>
+    <div class="stage">
+      <div id="tilt">
+        <div class="phone"><div class="screen"><img src="images/dexai/app/overview-390.webp" width="390" height="844" class="on" alt="DexAI home screen on a phone: today's date, setup cards, weather and upcoming sales" fetchpriority="high"></div></div>
+      </div>
+      <div class="chip c1"><b aria-hidden="true">☔</b><span>Rain at 5 pm<small>Take an umbrella</small></span></div>
+      <div class="chip c2"><b aria-hidden="true">✓</b><span>Events added<small>From your timetable</small></span></div>
+      <div class="chip c3"><b aria-hidden="true">☀</b><span>Morning summary<small>Your day, at 7:30</small></span></div>
     </div>
   </div>
 </section>
 
-<div class="band" aria-hidden="true"><div class="marquee" id="marquee"></div></div>
+<div class="strip" aria-hidden="true"><div class="tick" id="tick"></div></div>
 
-<!-- ================= FEATURES -->
-<section id="features" class="on-paper">
-  <p class="eyebrow">What it does</p>
-  <h2 class="h2 disp"><span>Core</span><span>features</span></h2>
-  <div class="fgrid" id="fgrid"></div>
-</section>
-
-<!-- ================= TOUR -->
-<section id="tour" class="tour-head on-ink">
-  <h2 class="h2 disp tour-h"><span>Product</span><span>tour</span></h2>
-  <p class="lead">Seven areas of the product, with phone and desktop screenshots from the live app. Personal details are blurred. Use the toggle on any carousel to switch views; click an image to enlarge it.</p>
-</section>
-<div id="tourBlocks"></div>
-
-<!-- ================= PRINCIPLES -->
-<section id="principles" class="on-paper">
-  <p class="eyebrow">The idea</p>
-  <h2 class="h2 disp"><span>Four</span><span>principles</span></h2>
-  <div>
-    <div class="pl"><span>Understand context.</span><small>Documents, chats and your own memory, in one view.</small></div>
-    <div class="pl"><span>Use the right tools.</span><small>Calendar, document reading, Telegram and more.</small></div>
-    <div class="pl"><span>Remember.</span><small>Your facts, preferences and past chats stay with you.</small></div>
-    <div class="pl"><span>Get it done.</span><small>Reminders, alerts and summaries, on time.</small></div>
+<!-- PINNED TOUR -->
+<section id="tour" class="on-ink">
+  <div class="wrap">
+    <div class="tour-head">
+      <p class="eyebrow rv">A quick tour</p>
+      <h2 class="h2 rv">Everything you need, one tap away.</h2>
+    </div>
+    <div class="tour">
+      <div class="pin" aria-hidden="true">
+        <div class="glow" id="tglow" style="background:#7c4dff"></div>
+        <div class="phone"><div class="screen" id="tscreen"></div></div>
+      </div>
+      <div class="steps" id="steps"></div>
+    </div>
   </div>
 </section>
 
-<!-- ================= HOW IT WORKS -->
-<section id="how" class="on-ink">
-  <p class="eyebrow">Behind the scenes</p>
-  <h2 class="h2 disp"><span>How it</span><span>works</span></h2>
-  <div class="steps">
-    <div class="step"><div class="num">1</div><h3>Use it anywhere</h3><p>On the web, as an app on your phone, or in Telegram. It is the same assistant everywhere.</p></div>
-    <div class="step"><div class="num">2</div><h3>Works in the background</h3><p>Reminders, alerts and summaries run on their own, so things arrive on time.</p></div>
-    <div class="step"><div class="num">3</div><h3>Your own AI</h3><p>DexAI works with the AI account you connect, so you stay in control of cost and choice.</p></div>
-    <div class="step"><div class="num">4</div><h3>Safely stored</h3><p>Your information and uploaded files are kept in secure, managed storage.</p></div>
+<!-- INSTALL MOMENT -->
+<section id="install" class="on-orange">
+  <div class="wrap inst">
+    <div>
+      <p class="eyebrow rv">No app store needed</p>
+      <h2 class="h2 rv">On your home screen in ten seconds.</h2>
+      <p class="lead rv">DexAI installs straight from your browser. It opens full screen with its own icon, and notifications come from the installed app.</p>
+      <ol class="osteps rv">
+        <li>Open DexAI in your phone’s browser<span>Not from inside another app’s built-in browser.</span></li>
+        <li>Press Install, or Share → Add to Home Screen<span>iPhone and iPad: Share → Add to Home Screen. Android: Install or Add to Home Screen.</span></li>
+        <li>Open it from its icon<span>Required on iPhone and iPad to get notifications.</span></li>
+      </ol>
+      <div class="ctas rv"><a class="btn dark big" style="background:var(--ink);color:var(--cream)" href="https://dex-ai-roan.vercel.app/register" target="_blank" rel="noopener">Try DexAI now <i aria-hidden="true" style="background:var(--orange);color:var(--ink)">↗</i></a></div>
+    </div>
+    <div class="demo" id="demo" data-s="0">
+      <div class="phone">
+        <div class="screen">
+          <div class="home" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i>
+            <div class="dx" id="dx"><img src="dexai-icon-96.png" width="96" height="96" alt=""></div>
+            <i></i><i></i>
+          </div>
+          <div class="sheet" aria-hidden="true"><div><img src="dexai-icon-96.png" width="34" height="34" alt="">Add to Home Screen?</div><u>Add</u></div>
+          <div class="launch" aria-hidden="true"><img src="images/dexai/app/overview-390.webp" width="390" height="844" alt=""></div>
+        </div>
+      </div>
+      <button class="replay" id="replay" type="button">↺ Watch again</button>
+    </div>
   </div>
 </section>
 
-
-<!-- ================= CHALLENGES -->
-<section id="challenges" class="on-paper">
-  <p class="eyebrow">Quality</p>
-  <h2 class="h2 disp"><span>Built to be</span><span>dependable</span></h2>
-  <div class="faq" id="faq"></div>
-  <p class="dev-note">Developer, or looking to collaborate? <a class="btn" href="mailto:kartikeyadubey1997@outlook.com?subject=DexAI%20collaboration&amp;body=Hi%20Kartikeya%2C%0A%0A">Contact the developer</a></p>
+<!-- LAPTOP -->
+<section id="laptop" class="on-paper">
+  <div class="wrap">
+    <div class="lp-head">
+      <p class="eyebrow rv">Need more room?</p>
+      <h2 class="h2 rv">Same assistant, bigger canvas.</h2>
+      <p class="lead rv">Open DexAI on a laptop when you want to plan the week, review what it read from a document or settle in for a longer chat.</p>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Laptop screens"></div>
+    <div class="lp-wrap"><div id="lp"><div class="lp-lid"><div class="lp-screen" id="lscreen"></div></div><div class="lp-base"></div></div></div>
+  </div>
 </section>
 
-<!-- ================= TIMELINE -->
-<section id="timeline" class="on-ink">
-  <p class="eyebrow">Progress</p>
-  <h2 class="h2 disp"><span>Build</span><span>timeline</span></h2>
-  <div class="rail" id="rail" tabindex="0" aria-label="Build phases, scroll sideways"></div>
+<!-- EXTRAS -->
+<section id="more" class="on-cream">
+  <div class="wrap">
+    <p class="eyebrow rv">And there’s more</p>
+    <h2 class="h2 rv">The little things that keep you ahead.</h2>
+    <div class="more rv">
+      <div><span class="ic" aria-hidden="true">☔</span><h3>Weather and rain alerts</h3><p>Weather, air quality and a heads-up before it rains for the places you care about, with quiet hours.</p></div>
+      <div><span class="ic" aria-hidden="true">🧠</span><h3>Memory you control</h3><p>DexAI remembers your preferences so you don’t repeat yourself. See, edit or delete anything it remembers.</p></div>
+      <div><span class="ic" aria-hidden="true">📅</span><h3>Google Calendar sync</h3><p>Connect your Google Calendar so DexAI and your calendar stay in step.</p></div>
+      <div><span class="ic" aria-hidden="true">🛍</span><h3>Upcoming sales</h3><p>Follow your favourite brands and get a reminder on the day their announced sale starts (India).</p></div>
+      <div><span class="ic" aria-hidden="true">🎙</span><h3>Voice with Alexa</h3><p>Ask about your day out loud. Connect Alexa when you’re ready.</p></div>
+      <div><span class="ic" aria-hidden="true">💬</span><h3>Telegram <span class="pill">Optional</span></h3><p>Prefer chat apps? Link Telegram for notifications and chats. DexAI works fully without it.</p></div>
+    </div>
+    <div class="more rv" style="grid-template-columns:1fr;margin-top:16px"><div class="inv"><span class="ic" aria-hidden="true">📈</span><h3>Finance <span class="pill">By invitation</span></h3><p>Import your broker or fund statements and see your holdings in one place. Access opens after a consent form and a quick confirmation. DexAI never places orders or moves money, and nothing here is investment advice.</p></div></div>
+  </div>
 </section>
 
-<!-- ================= CONTACT -->
-<section id="contact" class="on-orange" style="background:var(--ink);color:var(--cream)">
-  <div class="rows" aria-hidden="true"><div>Try it live.</div><div>Bring your own key.</div><div>Always improving.</div></div>
-  <div class="op-cta" style="margin:0">
-    <a class="btn" href="https://dex-ai-roan.vercel.app/register" target="_blank" rel="noopener">Try DexAI now <i>↗</i></a>
-    <a class="btn ghost" href="index.html" style="color:var(--cream);--bg:var(--ink)">Back to portfolio <i>←</i></a>
-    <span class="tag">Repository available on request</span>
+<!-- TRUST -->
+<section id="trust" class="on-paper">
+  <div class="wrap">
+    <p class="eyebrow rv">Peace of mind</p>
+    <h2 class="h2 rv">You stay in control.</h2>
+    <div class="trust rv">
+      <div><h3>You approve everything</h3><p>DexAI drafts events from your files. You review and decide what reaches your calendar.</p></div>
+      <div><h3>Your AI, your choice</h3><p>Connect your own AI account, so the cost and the model stay in your hands.</p></div>
+      <div><h3>Your data is yours</h3><p>Edit what DexAI remembers, and download or delete your data whenever you like.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="on-cream">
+  <div class="wrap">
+    <p class="eyebrow rv">Questions</p>
+    <h2 class="h2 rv">Good to know.</h2>
+    <div class="faq rv">
+      <details open><summary>Who is DexAI for?</summary><p>Anyone who juggles a lot of dates: students, professionals and busy households. It started with academic timetables and works for any schedule or to-do list.</p></details>
+      <details><summary>Do I need to download anything?</summary><p>No. DexAI runs in your browser and installs to your home screen in a few taps, with no app store. It works on phones, tablets and computers.</p></details>
+      <details><summary>Does it work offline?</summary><p>The app screen opens offline, and your lists and workout sets are saved on your device and sent when you’re back online. Events, uploads and AI features need a connection.</p></details>
+      <details><summary>Do I need Telegram?</summary><p>No. Telegram is an optional extra for notifications and chat. Everything works without it.</p></details>
+      <details><summary>Do I need my own AI account?</summary><p>You connect an AI account of your choice, which keeps cost and model choice with you. You can test the connection in one click.</p></details>
+      <details><summary>Can I set it up for my team or institution?</summary><p>That’s a conversation worth having. Talk to sales and we’ll work out what fits.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA + CONTACT -->
+<section id="final" class="on-ink">
+  <div class="glow g1"></div>
+  <div class="wrap">
+    <h2>Ready for a calmer <em>day?</em></h2>
+    <p class="lead">Open DexAI in your browser, add it to your home screen and let it handle the rest.</p>
+    <div class="ctas">
+      <a class="btn big pulse" href="https://dex-ai-roan.vercel.app/register" target="_blank" rel="noopener">Try DexAI now <i aria-hidden="true">↗</i></a>
+      <a class="link" href="https://dex-ai-roan.vercel.app/login" target="_blank" rel="noopener">Sign in</a>
+    </div>
+    <div class="who">
+      <div id="contact-sales"><h3>Talk to sales</h3><p>Plans, team or institution set-up, onboarding and anything about getting DexAI running for you.</p><a class="btn" href="#" data-sales>Talk to sales <i aria-hidden="true">→</i></a></div>
+      <div id="contact-dev"><h3>Contact the developer</h3><p>Feedback, feature ideas, technical questions and collaboration.</p><a class="btn ghost" href="#" data-dev>Contact developer <i aria-hidden="true">→</i></a></div>
+    </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <p class="mark" aria-hidden="true">DexAI</p>
-  <div class="foot"><span>© Kartikeya Dubey</span><span><a href="index.html">Portfolio</a><a href="https://dex-ai-roan.vercel.app/login" target="_blank" rel="noopener">Open the app</a></span></div>
+  <div class="foot"><span>© Kartikeya Dubey</span><span><a href="index.html">← Portfolio</a><a class="try" href="https://dex-ai-roan.vercel.app/register" target="_blank" rel="noopener">Try DexAI now ↗</a><a href="https://dex-ai-roan.vercel.app/login" target="_blank" rel="noopener">Sign in</a></span></div>
 </footer>
-
-<dialog class="lb" id="lb" aria-label="Screenshot preview"><img id="lbImg" alt=""><div class="lb-cap" id="lbCap"></div></dialog>
 
 <script>
 (() => {
-  const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
-  const IMG = 'images/dexai/';
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const mk = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
 
-  /* nav hides on scroll down, returns on scroll up */
-  const nav = document.getElementById('nav'); let ly = 0;
-  addEventListener('scroll', () => { const y = scrollY; nav.classList.toggle('hide', y > ly && y > 160); ly = y; }, { passive: true });
+  /* contact links: same inbox, different subject */
+  const TO = 'kartikeyadubey1997@outlook.com';
+  const mail = (s, b) => 'mailto:' + TO + '?subject=' + encodeURIComponent(s) + '&body=' + encodeURIComponent(b);
+  const sales = mail('DexAI: sales enquiry', 'Hi,\n\nI would like to know more about DexAI.\n\nName:\nOrganisation (if any):\nWhat I would like to use it for:\n\nThanks!');
+  const dev = mail('DexAI: message for the developer', 'Hi Kartikeya,\n\n');
+  document.querySelectorAll('[data-sales]').forEach(a => a.href = sales);
+  document.querySelectorAll('[data-dev]').forEach(a => a.href = dev);
 
-  /* marquee */
-  const caps = ['Documents to events','Telegram assistant','Calendar sync','Fitness coach','Finance, coming soon','Weather and rain alerts','Memory that sticks','Daily summaries','Private by design','Works on your phone'];
-  const mq = document.getElementById('marquee');
-  [...caps, ...caps].forEach(c => mq.append(el('span', '', c)));
+  /* scroll progress in the always-visible nav */
+  const prog = $('#prog');
+  const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; prog.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')'; };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* feature cards */
-  const cards = [
-    ['Documents to events','Upload a PDF, photo or text file. DexAI reads it and drafts calendar events for you to check.'],
-    ['Telegram assistant','Ask about your day or add events by chatting. The same assistant works on the web and in Telegram.'],
-    ['Memory that sticks','Remembers what you have told it before, so you never have to repeat yourself.'],
-    ['Bring your own AI','Connect your own AI account, so the cost and the choice of model stay with you.'],
-    ['Your rules, your way','Learns how you like things done and gets more accurate over time.'],
-    ['Calendar sync','Two-way Google Calendar sync, so DexAI and your calendar always agree.'],
-    ['Finance, coming soon','Bring in your broker statements and see your holdings in one place.'],
-    ['Fitness coach','Personal plans, workout chat, progress tracking and reminders, with you in control of your data.'],
-    ['Weather and rain alerts','Weather, air quality and a heads-up before it rains for the places you care about, with quiet hours.']
-  ];
-  const fg = document.getElementById('fgrid');
-  cards.forEach(([t, p], i) => fg.append(el('article', 'fcard', '<div class="n">0' + (i + 1) + '</div><div><h3>' + t + '</h3><p>' + p + '</p></div>')));
+  /* headline rises word by word */
+  let wi = 0;
+  const split = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t.trim()) f.append(t); else { const w = mk('span', 'w', '<span style="--i:' + (wi++) + '">' + t + '</span>'); f.append(w); } }); c.replaceWith(f); }
+    else if (c.nodeType === 1) split(c);
+  });
+  split($('#h1'));
 
-  /* challenges */
-  const ch = [['Conversations that stay on track','Long chats are summarised so DexAI stays quick and keeps the thread.'],['Answers you can check','DexAI shows the steps it took, so you can see where an answer came from.'],['One assistant, every channel','The same assistant works on the web and in Telegram.'],['Reminders that arrive','Monitoring keeps reminders and alerts on time, and the team is told straight away if something stops.'],['Friendly when things go wrong','You see a simple message, never a technical error, and the system retries on its own.'],['Weather without waste','People in the same area share one forecast, so alerts stay fast and free as more people join.'],['No repeat alerts','You get each alert once, even if the system checks twice.']];
-  const faq = document.getElementById('faq');
-  ch.forEach(([q, a], i) => { const d = el('details', '', '<summary>' + q + '</summary><p>' + a + '</p>'); if (i === 0) d.open = true; faq.append(d); });
+  /* ticker */
+  const WORDS = ['Timetables become events', 'Rain alerts before the rain', 'Groceries on a list', 'Workouts you can log in a line', 'Reminders that arrive', 'Installs like an app'];
+  const tk = $('#tick'); [...WORDS, ...WORDS, ...WORDS, ...WORDS].forEach(w => tk.append(mk('span', '', w)));
 
-  /* timeline */
-  const ph = [['Foundation','The calendar and the tools to run it.'],['Document reading','Upload a document and get draft events, with live progress.'],['Smarter assistant','Preferences, memory and better answers.'],['On your phone','An installable app that feels native.'],['Telegram and memory','A chat assistant that remembers.'],['Life modules','Finance and Fitness, switched on as they are ready.'],['Reliability','Monitoring, friendly messages and automatic retries.'],['Weather and alerts','Forecasts, air quality and rain alerts.'],['Next','Wider AI support and a demo video.']];
-  const rail = document.getElementById('rail');
-  ph.forEach(([t, d], i) => { const last = i === ph.length - 1; rail.append(el('article', 'ph' + (last ? ' now' : ''), '<div class="big">' + (last ? '→' : i + 1) + '</div><h3>' + t + '</h3><p>' + d + '</p>')); });
+  /* spotlight cards follow the pointer */
+  document.querySelectorAll('.more div,.trust div,.who div').forEach(c => { c.classList.add('spot'); c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }); });
 
-  /* lightbox */
-  const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
-  lb.addEventListener('click', () => lb.close());
-  const openLb = (s, c) => { lbImg.src = s; lbImg.alt = c; lbCap.textContent = c; lb.showModal(); };
+  /* hero phone drifts and turns as you scroll away */
+  const stage = $('.stage');
+  if (!reduce) addEventListener('scroll', () => { const y = Math.min(scrollY, 900); stage.style.translate = '0 ' + (y * -.12) + 'px'; stage.style.rotate = (y * .012) + 'deg'; document.querySelectorAll('.chip').forEach((c, i) => c.style.marginTop = (y * (i % 2 ? .08 : -.08)) + 'px'); }, { passive: true });
 
-  /* tour */
-  const FEATURES = [
-    { bg: 'on-ink', w: ['Over', 'view'], tag: 'Overview', title: 'Your day at a glance',
-      text: 'Everything that matters today on one screen: what is on today, what is coming this week, drafts waiting for your review, the weather where you are and a word of the day. Signing in and getting started are here too.',
-      points: [['Upcoming events','with badges, so deadlines, meetings and birthdays are easy to tell apart.'],['Quick actions','jump straight to the calendar or to uploading a file.'],['Sign in and sign up','by email or mobile number, with clear password rules.']],
-      slides: [['overview-1-dashboard','Overview dashboard'],['auth-1-login','Sign in'],['auth-2-signup','Create account']] },
-    { bg: 'on-cream', w: ['Calen', 'dar'], tag: 'Calendar', title: 'A schedule that fills itself in',
-      text: 'Events from uploaded documents and chats land here, colour-coded by type. Switch between a month overview and a focused week view, tick events off as they are done, and keep routines tucked away until you need them.',
-      points: [['Month and week views','with a day list and overview toggle on the week view.'],['Search and filters','by event type and by Space (Personal, Job, Business and more).'],['Routines','tucked into one small chip per day to keep things readable.']],
-      slides: [['calendar-1-month','Month view'],['calendar-2-week','Week view']] },
-    { bg: 'on-orange', w: ['Fit', 'ness'], tag: 'Fitness', title: 'A coach that remembers your training',
-      text: 'A full fitness companion: today’s workout, a library of more than 900 exercises, a weekly plan, history, progress tracking and your personal profile. The AI Coach sits on top and can read your plan, answer questions on form and recovery, and log sets you type in plain language.',
-      points: [['AI Coach','chat about form, recovery or food, or log a set by typing “23kg x 10”.'],['Adaptive plan','the app explains each change it makes (for example swapping a skipped machine) and lets you undo it.'],['Exercise library','searchable A to Z, with filters by equipment and body area.'],['Profile','goal, coach tone, injuries and limitations that the coach respects.']],
-      slides: [['fitness-1-today','Today’s workout'],['fitness-6-ai-coach','AI Coach'],['fitness-2-library','Exercise library'],['fitness-3-plan','Weekly plan'],['fitness-4-progress','Progress tracking'],['fitness-5-profile','Fitness profile']] },
-    { bg: 'on-ink', w: ['Ch', 'at'], tag: 'Chat', title: 'Ask questions, get answers from your own data',
-      text: 'Chats are tied to a topic (Fitness, Calendar or Finance), so answers stay grounded in the right information. The assistant shows its steps and points to where an answer came from.',
-      points: [['Topic chats','pick the topic once and the chat stays on it.'],['Visible steps','you can see it understand the request, look up your information and prepare the answer.'],['Saved sessions','search, archive and revisit past conversations.']],
-      slides: [['chat-1-conversation','Calendar chat with sourced answer'],['chat-2-new-chat','Start a new chat']] },
-    { bg: 'on-cream', w: ['Up', 'load'], tag: 'Core', title: 'Upload and memory',
-      text: 'The foundations behind every feature. Upload turns files into drafts you can review, and Memory shows exactly what DexAI has learned about you.',
-      points: [['Upload','add PNG, JPG, WebP, PDF, TXT or DOCX files and review the events it finds before they reach your calendar.'],['Memory','editable facts grouped by Fitness, Finance and General; add, edit or delete anything that is wrong.']],
-      slides: [['core-1-upload','Upload and review'],['core-2-memory','My Memory']] },
-    { bg: 'on-ink', w: ['Set', 'tings'], tag: 'Settings', title: 'Your keys, your model, your rules',
-      text: 'Everything is configurable from one page. Connect your own AI account, choose when your morning summary arrives, and decide which channels (app, Telegram, email) may notify you.',
-      points: [['AI setup','connect your own AI account, pick a model and test the connection in one click.'],['Morning summary','a daily digest of events and deadlines at a time you choose.'],['Notifications and appearance','per-channel controls, weather location and light, dark or system theme.']],
-      slides: [['settings-1-overview','Settings overview'],['settings-2-account','Account profile'],['settings-3-ai-setup','AI setup'],['settings-4-morning-summary','Morning summary']] },
-    { bg: 'on-orange', w: ['Fin', 'ance'], tag: 'Finance', title: 'Portfolio tracking', badge: 'To be released', soon: true,
-      text: 'Finance is the next module. Add a broker statement or a mutual fund statement and DexAI will turn it into a portfolio view: total value, holdings and how it is split, with a finance chat for your questions. Memory for this area keeps habits and categories only, never amounts or balances.',
-      points: [['Statement upload','broker statements and mutual fund statements.'],['Portfolio view','total value, holdings and asset allocation.'],['Finance chat','for example, “How is my portfolio split by asset type?”']] }
-  ];
-
-  function carousel(f) {
-    const root = el('div', 'carousel'), top = el('div', 'car-top'), count = el('div', 'car-count'), seg = el('div', 'seg');
-    const bD = el('button', '', 'Desktop'), bM = el('button', '', 'Mobile'); bD.type = bM.type = 'button';
-    seg.append(bD, bM); top.append(count, seg);
-    const stage = el('div', 'stage'), tracks = {};
-    ['desktop', 'mobile'].forEach(mode => {
-      const t = el('div', 'track ' + mode); t.tabIndex = 0; t.setAttribute('role', 'region'); t.setAttribute('aria-label', f.tag + ' screenshots (' + mode + ')');
-      f.slides.forEach(([file, cap]) => {
-        const fig = el('figure', 'slide'), img = new Image();
-        img.src = IMG + mode + '/' + file + '.webp'; img.alt = f.tag + ': ' + cap + ' (' + mode + ')'; img.loading = 'lazy'; img.decoding = 'async';
-        fig.append(img, el('figcaption', '', cap));
-        fig.onclick = () => openLb(img.src, f.tag + ' — ' + cap + ' (' + mode + ')');
-        t.append(fig);
-      });
-      tracks[mode] = t; stage.append(t);
+  /* hero phone tilts toward the pointer */
+  const tilt = $('#tilt');
+  if (!reduce && matchMedia('(hover:hover)').matches) {
+    $('#hero').addEventListener('pointermove', e => {
+      const r = tilt.getBoundingClientRect(), x = (e.clientX - (r.left + r.width / 2)) / innerWidth, y = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+      tilt.style.transform = 'rotateY(' + (x * 28) + 'deg) rotateX(' + (-y * 20) + 'deg)';
     });
-    const prev = el('button', 'car-btn prev', '‹'), next = el('button', 'car-btn next', '›');
-    prev.type = next.type = 'button'; prev.setAttribute('aria-label', 'Previous'); next.setAttribute('aria-label', 'Next');
-    stage.append(prev, next);
-    const dots = el('div', 'dots'); root.append(top, stage, dots);
-    let mode = 'mobile'; const cur = () => tracks[mode], slides = () => [...cur().children];
-    const idx = () => { const t = cur(), s = slides(); if (t.scrollLeft >= t.scrollWidth - t.clientWidth - 4) return s.length - 1; let b = 0, bd = 1e9; s.forEach((sl, i) => { const d = Math.abs(sl.offsetLeft - t.offsetLeft - t.scrollLeft); if (d < bd) { bd = d; b = i; } }); return b; };
-    const go = i => { const s = slides(), sl = s[Math.max(0, Math.min(s.length - 1, i))]; cur().scrollTo({ left: sl.offsetLeft - cur().offsetLeft, behavior: 'smooth' }); };
-    const upd = () => { const i = idx(), t = cur(); count.innerHTML = '<b>' + (i + 1) + '</b> / ' + slides().length; prev.disabled = t.scrollLeft <= 2; next.disabled = t.scrollLeft >= t.scrollWidth - t.clientWidth - 2; [...dots.children].forEach((d, k) => d.setAttribute('aria-current', String(k === i))); };
-    f.slides.forEach(([, c], k) => { const d = el('button'); d.type = 'button'; d.setAttribute('aria-label', 'Go to ' + c); d.onclick = () => go(k); dots.append(d); });
-    const setMode = m => { mode = m; Object.entries(tracks).forEach(([k, t]) => t.hidden = k !== m); bD.setAttribute('aria-pressed', String(m === 'desktop')); bM.setAttribute('aria-pressed', String(m === 'mobile')); cur().scrollLeft = 0; upd(); };
-    bD.onclick = () => setMode('desktop'); bM.onclick = () => setMode('mobile');
-    prev.onclick = () => go(idx() - 1); next.onclick = () => go(idx() + 1);
-    Object.values(tracks).forEach(t => { let r; t.addEventListener('scroll', () => { cancelAnimationFrame(r); r = requestAnimationFrame(upd); }, { passive: true }); t.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } }); });
-    addEventListener('resize', upd); setMode('mobile');
-    new ResizeObserver(upd).observe(stage);
-    return root;
+    $('#hero').addEventListener('pointerleave', () => tilt.style.transform = '');
   }
 
-  const host = document.getElementById('tourBlocks');
-  FEATURES.forEach((f, i) => {
-    const s = el('section', 'fx ' + f.bg + (i % 2 ? ' flip' : '')); s.id = 'fx-' + f.tag.toLowerCase();
-    s.append(el('div', 'fx-word disp', '<span>' + f.w[0] + '</span><span class="out">' + f.w[1] + '</span>'));
-    const g = el('div', 'fx-grid'), media = el('div', 'fx-media'), text = el('div', 'fx-text');
-    media.append(f.soon ? el('div', 'soon', '<span class="disp">Coming soon</span>Finance is still in development. Screenshots will be added when it is released.') : carousel(f));
-    text.append(el('p', 'eyebrow', '0' + (i + 1) + ' · ' + f.tag + (f.badge ? '<span class="badge">' + f.badge + '</span>' : '')), el('h3', '', f.title), el('p', '', f.text));
-    const ul = el('ul'); f.points.forEach(([b, t]) => ul.append(el('li', '', '<b>' + b + '</b>, ' + t))); text.append(ul);
-    g.append(media, text); s.append(g); host.append(s);
+  /* pinned tour: the phone changes as you scroll */
+  const TOUR = [
+    { img: 'overview', glow: '#7c4dff', t: 'Your day at a glance', p: 'Open DexAI and see what matters: what’s on today, what’s coming this week and anything waiting for your review.', l: ['Today, this week and drafts in three tiles', 'Weather and rain alerts for your area', 'Gentle set-up steps so you’re ready in minutes'] },
+    { img: 'calendar', glow: '#2f6bff', t: 'Add anything. Get a calendar.', p: 'Upload a PDF, a photo or a text file. DexAI reads it and drafts the events. You check them, then they land on your calendar.', l: ['Nothing is added until you approve it', 'Month and week views, colour-coded by type', 'Syncs with Google Calendar'] },
+    { img: 'chat', glow: '#14b8a6', t: 'Ask instead of searching', p: 'Chat about your own schedule in plain language and get answers from your own information, not from guesswork.', l: ['Each chat stays on one topic, so answers stay on track', 'Reminders and summaries arrive when you want them', 'Memory you can see, edit and delete'] },
+    { img: 'lists', glow: '#8b5cf6', t: 'Lists that go with you', p: 'Keep your groceries and to-dos in lists that you can reorder your way, and keep using them when the signal drops.', l: ['Ready-made templates, such as grocery lists', 'Arrange items in your own order', 'Works offline and syncs when you’re back'] },
+    { img: 'fitness-today', glow: '#e11d48', t: 'A coach in your corner', p: 'Plan your week, log your workouts and chat with Your Health Coach. Log a set the way you’d say it.', l: ['Type “23kg x 10” to log a set', 'The coach suggests changes. You approve them', 'Plans for the gym, home or bodyweight'] },
+    { img: 'settings', glow: '#a855f7', t: 'Your rules, your way', p: 'Choose when your morning summary arrives, which notifications you get and which AI account powers it all.', l: ['A morning summary at the time you pick', 'Quiet hours that are respected', 'Light, dark or system appearance'] }
+  ];
+  const steps = $('#steps'), tscreen = $('#tscreen'), tglow = $('#tglow');
+  const A = (n, s) => 'images/dexai/app/' + n + '-' + s + '.webp';
+  TOUR.forEach((s, i) => {
+    const img = new Image(); img.src = A(s.img, 390); img.width = 390; img.height = 844; img.alt = ''; if (i === 0) img.className = 'on'; else img.loading = 'lazy'; tscreen.append(img); s.el = img;
+    const d = mk('div', 'stp');
+    d.innerHTML = '<div class="inl"><div class="phone"><div class="screen"><img src="' + A(s.img, 390) + '" width="390" height="844" loading="lazy" alt="' + s.t + ' on a phone" style="opacity:1"></div></div></div><div class="n">0' + (i + 1) + '</div><h3>' + s.t + '</h3><p>' + s.p + '</p><ul>' + s.l.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+    steps.append(d);
+    s.step = d;
   });
+  const setStep = i => { TOUR.forEach((s, k) => { s.el.classList.toggle('on', k === i); s.step.classList.toggle('act', k === i); }); tglow.style.backgroundColor = TOUR[i].glow; };
+  setStep(0);
+  const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setStep(TOUR.findIndex(s => s.step === e.target)); }), { rootMargin: '-42% 0px -42% 0px' });
+  TOUR.forEach(s => sio.observe(s.step));
+
+  /* install moment */
+  const demo = $('#demo'); let timers = [];
+  const play = () => {
+    timers.forEach(clearTimeout); demo.dataset.s = '0';
+    const seq = [[600, '1'], [2200, '2'], [3600, '3']];
+    if (reduce) { demo.dataset.s = '3'; return; }
+    timers = seq.map(([t, s]) => setTimeout(() => demo.dataset.s = s, t));
+  };
+  $('#replay').onclick = play;
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { play(); o.disconnect(); } }, { threshold: .5 }).observe(demo);
+
+  /* laptop: screens + lid opens as it scrolls into view */
+  const LAP = [['Calendar', 'calendar'], ['Chat', 'chat'], ['Fitness', 'fitness-today'], ['Settings', 'settings']];
+  const lscreen = $('#lscreen'), tabs = $('#tabs'), btns = [];
+  LAP.forEach(([label, f], i) => {
+    const img = new Image(); img.src = A(f, 1440); img.width = 1440; img.height = 920; img.alt = 'DexAI ' + label + ' on a laptop'; if (i === 0) img.className = 'on'; else img.loading = 'lazy'; lscreen.append(img);
+    const b = mk('button', '', label); b.type = 'button'; b.setAttribute('aria-pressed', String(i === 0));
+    b.onclick = () => { [...lscreen.children].forEach((c, k) => c.classList.toggle('on', k === i)); btns.forEach((x, k) => x.setAttribute('aria-pressed', String(k === i))); };
+    btns.push(b); tabs.append(b);
+  });
+  const lp = $('#lp');
+  if (!reduce) {
+    const open = () => { const r = lp.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .8))); lp.style.transform = 'rotateX(' + (22 * (1 - p)) + 'deg) translateY(' + (30 * (1 - p)) + 'px)'; lp.style.opacity = String(.4 + .6 * p); };
+    addEventListener('scroll', open, { passive: true }); open();
+  }
+
+  /* gentle reveal */
+  const items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    items.forEach(i => io.observe(i));
+  } else items.forEach(i => i.classList.add('in'));
 })();
 </script>
 </body>
