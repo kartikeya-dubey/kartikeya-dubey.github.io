@@ -3,432 +3,484 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fol.io — Kartikeya Dubey</title>
-<meta name="description" content="Fol.io — an Instagram-first content library. Send reels and posts to @getfol.io; Fol.io keeps them and organises them per user.">
+<title>Fol.io — Never lose a saved reel again</title>
+<meta name="description" content="Fol.io keeps the Instagram reels and posts you send it, understands them and files them into a private library you can search in seconds. Free in early access.">
+<link rel="canonical" href="https://kartikeya-dubey.github.io/folio.html">
 <meta name="theme-color" content="#141530">
-<meta property="og:title" content="Fol.io — Kartikeya Dubey">
-<meta property="og:description" content="An Instagram-first content library. Send a reel, Fol.io keeps it and files it for you.">
+<meta property="og:title" content="Fol.io — Never lose a saved reel again">
+<meta property="og:description" content="Send a reel on Instagram. Fol.io keeps it, files it and makes it searchable. Free in early access.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kartikeya-dubey.github.io/folio.html">
 <meta property="og:image" content="https://kartikeya-dubey.github.io/folio-og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fol.io — Never lose a saved reel again">
+<meta name="twitter:description" content="Send a reel on Instagram. Fol.io keeps it, files it and makes it searchable.">
 <meta name="twitter:image" content="https://kartikeya-dubey.github.io/folio-og.png">
 <link rel="icon" href="folio-favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="folio-favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;800&family=Rethink+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
-  /* Layout and motifs follow the 8B "saas-landing-page-template" (MIT): arches, pill buttons,
-     coloured columns, one-file CSS. Palette is Fol.io's brand (purple to coral on deep navy). */
   :root {
-    --c1: #141530;   /* deep navy: page ground, buttons */
-    --c2: #fff1dc;   /* cream: hero, FAQ */
-    --c3: #231a3d;   /* ink: body text on cream */
-    --c4: #f0644f;   /* coral */
-    --c5: #a78bfa;   /* lavender */
-    --c6: #0b0c1c;   /* near black */
+    --navy: #141530; --cream: #fff1dc; --ink: #231a3d; --coral: #f0644f; --lav: #a78bfa; --black: #0b0c1c;
+    --soft: #fffaf2;
     --f1: "Gabarito", "Arial Black", Arial, sans-serif;
     --f2: "Rethink Sans", Arial, sans-serif;
-    --pill: 999px; --r: 28px;
-    --gx: clamp(20px, 5vw, 72px);
+    --pill: 999px; --gx: clamp(20px, 5vw, 72px);
+    --max: 1180px;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--c1); color: var(--c3); font-family: var(--f2); font-size: 17px; line-height: 1.55; overflow-x: clip; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { background: var(--soft); color: var(--ink); font-family: var(--f2); font-size: 18px; line-height: 1.6; overflow-x: clip; -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
-  ul { list-style: none; }
-  h1, h2, h3, .num { font-family: var(--f1); font-weight: 800; letter-spacing: -0.025em; line-height: 1; }
-  .h2 { font-size: clamp(36px, 4.4vw, 66px); }
-  section { padding: clamp(56px, 9svh, 96px) var(--gx); }
-  .eyebrow { font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 18px; }
+  ul, ol { list-style: none; }
+  h1, h2, h3 { font-family: var(--f1); font-weight: 800; letter-spacing: -0.025em; line-height: 1.02; }
+  h2 { font-size: clamp(34px, 4.4vw, 60px); }
+  section { padding: clamp(52px, 7vw, 96px) var(--gx); }
+  .wrap { max-width: var(--max); margin: 0 auto; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 16px; opacity: .8; }
+  .lead { font-size: clamp(18px, 1.6vw, 21px); max-width: 60ch; }
+  .grad { background: linear-gradient(90deg, var(--lav), var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--navy); color: var(--cream); padding: 10px 18px; border-radius: var(--pill); }
+  .skip:focus { top: 12px; }
+  :focus-visible { outline: 3px solid var(--lav); outline-offset: 3px; }
 
-  /* buttons: half-round fill rises on hover */
-  .btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center;
-    min-height: 52px; padding: 0 28px; border-radius: var(--pill); background: var(--c1); color: var(--c2);
-    font: 600 16px var(--f2); text-decoration: none; border: 0; cursor: pointer; }
-  .btn::before { content: ""; position: absolute; inset: -2px 0 0; z-index: -1; border-radius: 50% 50% 0 0 / 70% 70%  0 0;
-    background: var(--c4); transform: translateY(102%); transition: transform .5s cubic-bezier(.2,.7,.2,1), border-radius .5s ease; }
+  /* buttons */
+  .btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 54px; padding: 0 30px; border-radius: var(--pill); background: var(--navy); color: var(--cream);
+    font: 600 16px var(--f2); text-decoration: none; border: 0; cursor: pointer; white-space: nowrap; }
+  .btn::before { content: ""; position: absolute; inset: -2px 0 0; z-index: -1; border-radius: 50% 50% 0 0 / 70% 70% 0 0; background: var(--coral);
+    transform: translateY(102%); transition: transform .5s cubic-bezier(.2,.7,.2,1), border-radius .5s ease; }
   .btn:hover::before, .btn:focus-visible::before { transform: translateY(0); border-radius: 0; }
-  .btn.alt { background: var(--c2); color: var(--c1); }
-  .btn.ghost { background: transparent; color: var(--c1); box-shadow: inset 0 0 0 2px var(--c1); }
-  .btn.ghost:hover { color: var(--c2); }
-  .btn.alt::before { background: var(--c5); }
+  .btn.sales { background: var(--coral); color: var(--navy); }
+  .btn.sales::before { background: var(--navy); }
+  .btn.sales:hover, .btn.sales:focus-visible { color: var(--cream); }
+  .btn.ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+  .btn.ghost::before { background: var(--navy); }
+  .btn.ghost:hover, .btn.ghost:focus-visible { color: var(--cream); box-shadow: inset 0 0 0 2px var(--navy); }
+  .on-dark .btn.ghost::before { background: var(--cream); }
+  .on-dark .btn.ghost:hover, .on-dark .btn.ghost:focus-visible { color: var(--navy); box-shadow: inset 0 0 0 2px var(--cream); }
+  .btn.light { background: var(--cream); color: var(--navy); }
+  .btn.light::before { background: var(--lav); }
+  .btn.sm { min-height: 44px; padding: 0 22px; font-size: 15px; }
   .link { font-weight: 600; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat; padding-bottom: 2px; transition: background-size .4s; }
   .link:hover { background-size: 0 1.5px; background-position: 100% 100%; }
-  :focus-visible { outline: 3px solid var(--c5); outline-offset: 3px; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
 
-  /* nav pill */
-  .nav { position: fixed; z-index: 20; top: 14px; left: 50%; transform: translateX(-50%); width: min(1100px, calc(100% - 28px));
+  /* nav */
+  .nav { position: fixed; z-index: 20; top: 14px; left: 50%; transform: translateX(-50%); width: min(1120px, calc(100% - 28px));
     display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 8px 8px 22px;
-    background: var(--c1); color: var(--c2); border-radius: var(--pill); transition: transform .4s ease; }
-  .nav.hide { transform: translate(-50%, -140%); }
+    background: rgba(20,21,48,.94); backdrop-filter: blur(10px); color: var(--cream); border-radius: var(--pill); }
   .nav img { height: 30px; width: auto; display: block; }
-  .nav ul { display: flex; gap: 26px; font-size: 15px; font-weight: 500; }
-  .nav ul a { text-decoration: none; opacity: .85; } .nav ul a:hover { opacity: 1; color: var(--c5); }
-  .nav .btn { min-height: 42px; padding: 0 20px; background: var(--c2); color: var(--c1); font-size: 15px; }
-  .nav .btn::before { background: var(--c5); }
-  .nav-cta { display: flex; align-items: center; gap: 18px; }
-  .nav-signin { font-size: 14px; font-weight: 500; color: var(--c2); text-decoration: none; opacity: .85; white-space: nowrap; }
-  .nav-signin:hover { opacity: 1; color: var(--c5); }
-  @media (max-width: 520px) { .nav-signin { display: none; } }
-  @media (max-width: 860px) { .nav ul { display: none; } }
+  .nav ul { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
+  .nav ul a { text-decoration: none; opacity: .85; } .nav ul a:hover { opacity: 1; color: var(--lav); }
+  .nav-cta { display: flex; align-items: center; gap: 16px; }
+  .nav-app { font-size: 14px; font-weight: 500; text-decoration: none; opacity: .85; white-space: nowrap; } .nav-app:hover { opacity: 1; color: var(--lav); }
+  @media (max-width: 900px) { .nav ul { display: none; } }
+  @media (max-width: 520px) { .nav-app { display: none; } }
 
   /* hero */
-  .hero { min-height: min(100svh, 760px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 28px 5vw;
-    padding: clamp(110px, 15svh, 150px) var(--gx) clamp(48px, 8svh, 80px); background: var(--c2); }
-  .hero-head { grid-column: 1; display: grid; gap: 22px; max-width: 660px; align-content: start; }
-  .hero h1 { font-size: clamp(38px, 5vw, 76px); line-height: .98; }
-  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--c5), var(--c4)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lead { font-size: 19px; }
-  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
-  .easy { grid-column: 2; grid-row: 1; display: grid; gap: 16px; }
-  .easy-label { font: 800 clamp(26px, 3vw, 40px)/1 var(--f1); letter-spacing: -0.025em; }
-  .easy-label em { font-style: normal; background: linear-gradient(90deg, var(--c5), var(--c4)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .steps figure { display: grid; gap: 8px; }
-  .steps img { width: 100%; height: auto; display: block; border-radius: 16px; border: 1.5px solid var(--c3); background: var(--c1); }
-  .steps figcaption { font-size: 14px; font-weight: 600; }
-  .steps figcaption b { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 50%; background: var(--c1); color: var(--c2); font-size: 12px; }
-  @media (max-width: 560px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; grid-template-rows: auto; }
-    .easy, .hero-head { grid-column: 1; grid-row: auto; justify-self: stretch; }
-  }
+  .hero { background: var(--cream); padding-top: clamp(120px, 16vw, 170px); padding-bottom: clamp(56px, 8vw, 96px); overflow: clip; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+  .hero h1 { font-size: clamp(42px, 6vw, 84px); line-height: .98; margin-bottom: 24px; }
+  .hero .lead { margin-bottom: 32px; }
+  .trust { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 32px; font-size: 15px; font-weight: 600; }
+  .trust li::before { content: "✓"; color: var(--coral); margin-right: 8px; font-weight: 800; }
+  .hero-art { position: relative; justify-self: center; width: min(340px, 78vw); }
+  .hero-art::before { content: ""; position: absolute; inset: 8% -22% -6%; border-radius: 999px 999px 0 0; background: linear-gradient(160deg, var(--lav), var(--coral)); z-index: 0; }
+  .phone { position: relative; z-index: 1; border-radius: 44px; padding: 11px; background: #000; box-shadow: 0 0 0 2px #2d2f55, 0 36px 70px rgba(20,21,48,.35); }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 34px; aspect-ratio: 390/844; object-fit: cover; object-position: top; background: #000; }
+  .chip { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 16px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; box-shadow: 0 14px 30px rgba(20,21,48,.22); line-height: 1.25; }
+  .chip i { font-style: normal; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #34c76b; color: #fff; font-size: 14px; flex: none; }
+  .chip.a { left: -18%; top: -3%; } .chip.b { right: -12%; bottom: 14%; } .chip.b i { background: var(--lav); }
+  @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } .chip.a { left: -4%; } .chip.b { right: -4%; } }
 
-  /* five columns */
-  .cols { padding: 0; }
-  .cols-head { padding: clamp(56px, 9svh, 96px) var(--gx) clamp(28px, 5svh, 48px); background: var(--c6); color: var(--c2); }
-  .cols-head .h2 { }
-  .col-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .col { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 20px 22px 18px; }
-  .col:nth-child(1) { background: var(--c5); color: var(--c1); }
-  .col:nth-child(2) { background: var(--c3); color: var(--c2); }
-  .col:nth-child(3) { background: var(--c4); color: var(--c1); }
-  .col:nth-child(4) { background: var(--c1); color: var(--c2); }
-  .col:nth-child(5) { background: var(--c2); color: var(--c3); }
-  .col .num { font-size: 36px; opacity: .9; margin-bottom: 6px; }
-  .col h3 { font-size: 26px; margin-bottom: 10px; }
-  .col p { font-size: 16px; }
-  .col .note { margin-top: auto; padding-top: 12px; border-top: 1.5px solid currentColor; font-size: 14px; font-weight: 500; }
-  @media (max-width: 980px) { .col-grid { grid-template-columns: 1fr 1fr; } .col:nth-child(5) { grid-column: 1 / -1; } }
-  @media (max-width: 620px) { .col-grid { grid-template-columns: 1fr; } .col .note { display: none; } }
+  /* outcomes */
+  .why { background: var(--soft); }
+  .why h2 { max-width: 16ch; margin-bottom: 20px; }
+  .why .lead { margin-bottom: clamp(36px, 5vw, 56px); }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .card { border-radius: 32px; padding: clamp(28px, 3vw, 40px); display: flex; flex-direction: column; gap: 14px; min-height: 260px; }
+  .card .num { font: 800 15px var(--f1); letter-spacing: .1em; opacity: .7; }
+  .card h3 { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.05; }
+  .card:nth-child(1) { background: var(--lav); color: var(--navy); }
+  .card:nth-child(2) { background: var(--coral); color: var(--navy); }
+  .card:nth-child(3) { background: var(--navy); color: var(--cream); }
+  @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } .card { min-height: 0; } }
 
-  /* library panel */
-  .library { background: var(--c1); color: var(--c2); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6vw; align-items: start; }
-  .phone-wrap { position: sticky; top: clamp(72px, 12svh, 120px); display: grid; place-items: center; padding: clamp(16px, 4svh, 40px) 0; }
-  .phone { width: min(320px, 100%); aspect-ratio: 9/18.5; border-radius: 42px; padding: 12px; background: #000; box-shadow: 0 0 0 2px #2d2f55, 0 30px 80px rgba(167,139,250,.25); }
-  .screen { height: 100%; border-radius: 32px; background: var(--c2); color: var(--c3); padding: 22px 16px 16px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
-  .screen h4 { font: 800 22px var(--f1); }
-  .screen .search { padding: 9px 14px; border-radius: var(--pill); background: #fff; border: 1.5px solid var(--c3); font-size: 13px; opacity: .8; }
-  .clusters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .cluster { border-radius: 18px; padding: 12px; min-height: 88px; display: flex; flex-direction: column; justify-content: space-between; font-weight: 600; font-size: 14px; }
-  .cluster b { font: 800 22px var(--f1); }
-  .cluster:nth-child(1) { background: var(--c5); } .cluster:nth-child(2) { background: var(--c4); }
-  .cluster:nth-child(3) { background: var(--c1); color: var(--c2); } .cluster:nth-child(4) { background: #fff; border: 1.5px solid var(--c3); }
-  .saved { margin-top: auto; display: grid; gap: 6px; font-size: 12.5px; }
-  .saved div { background: #fff; border-radius: 12px; padding: 9px 12px; border: 1.5px solid rgba(35,26,61,.2); }
-  .parts { display: grid; gap: clamp(48px, 9svh, 96px); padding: clamp(24px, 5svh, 56px) 0; }
-  .part .num { font-size: 20px; color: var(--c5); margin-bottom: 14px; }
-  .part h3 { font-size: clamp(30px, 3.4vw, 50px); margin-bottom: 16px; }
-  .part p { opacity: .92; }
-  @media (max-width: 900px) { .library { grid-template-columns: 1fr; } .phone-wrap { position: static; } .parts { gap: 48px; } }
+  /* how */
+  .how { background: var(--cream); }
+  .how-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; margin-bottom: clamp(32px, 5vw, 56px); }
+  .how-head h2 { white-space: nowrap; }
+  @media (max-width: 420px) { .how-head h2 { white-space: normal; } }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }
+  .steps figure { display: grid; gap: 14px; }
+  .steps img { width: 100%; height: auto; display: block; border-radius: 22px; border: 1.5px solid var(--ink); background: var(--navy); }
+  .steps figcaption { font: 700 19px var(--f1); letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
+  .steps figcaption b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: var(--cream); font-size: 14px; flex: none; }
+  @media (max-width: 760px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-  /* architecture arches */
-  .built { background: var(--c2); }
-  .built .h2 { margin-bottom: clamp(28px, 5svh, 48px); }
-  .arches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .built-lead { margin-bottom: clamp(28px, 5svh, 48px); }
-  .dev-note { margin-top: clamp(28px, 5svh, 48px); display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; font-weight: 500; }
-  .status-lead { margin-bottom: clamp(24px, 4svh, 40px); }
-  .arch { border-radius: 999px 999px 0 0; padding: clamp(56px, 7vw, 96px) 28px 34px; min-height: 300px; display: flex; flex-direction: column; gap: 12px; text-align: center; align-items: center; }
-  .arch:nth-child(1) { background: var(--c5); } .arch:nth-child(2) { background: var(--c4); }
-  .arch:nth-child(3) { background: var(--c1); color: var(--c2); }
-  .arch h3 { font-size: 26px; }
-  .arch p { font-size: 15.5px; }
-  @media (max-width: 980px) { .arches { grid-template-columns: 1fr; } .arch { min-height: 0; padding-top: 56px; } }
-  @media (max-width: 560px) { .arches { grid-template-columns: 1fr; } .arch { min-height: 0; } }
-
-  /* manifesto */
-  .manifesto { background: var(--c4); color: var(--c1); }
-  .lines { display: grid; gap: 10px; margin-bottom: clamp(28px, 5svh, 48px); }
-  .lines p { font: 800 clamp(34px, 6.4vw, 96px)/1 var(--f1); letter-spacing: -0.03em; }
-  .lines p.struck { text-decoration: line-through; text-decoration-thickness: .07em; opacity: .5; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; max-width: 1000px; font-size: 18px; }
-  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
-
-  /* stack tiles */
-
-  /* status (replaces pricing: no prices exist, so this shows real progress) */
-  .status { background: var(--c1); color: var(--c2); }
-  .status .h2 { margin-bottom: clamp(28px, 5svh, 48px); }
-  .plans { display: grid; grid-template-columns: 1fr; align-items: stretch; }
-  .plan { display: flex; flex-direction: column; gap: 22px; padding: clamp(28px, 4vw, 56px); }
-  .plan.live { background: var(--c2); color: var(--c3); }
-  .plan .num { font-size: clamp(48px, 6vw, 88px); line-height: .9; }
-  .plan ul { border-top: 1.5px solid currentColor; }
-  .plan li { padding: 12px 0; border-bottom: 1.5px solid currentColor; display: flex; gap: 12px; }
-  .plan li::before { content: "✓"; font-weight: 700; color: var(--c4); }
-  .plan .btn { align-self: flex-start; margin-top: auto; }
-  @media (max-width: 760px) { .plans { grid-template-columns: 1fr; } }
-
-  /* faq */
-  .faq { background: var(--c2); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); gap: 6vw; align-items: start; }
-  .faq .h2 { margin-bottom: clamp(24px, 4svh, 40px); }
-  details { border-top: 1.5px solid var(--c3); padding: 20px 0; }
-  details:last-of-type { border-bottom: 1.5px solid var(--c3); }
-  summary { cursor: pointer; font: 700 22px var(--f1); letter-spacing: -0.01em; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; transition: transform .3s; }
-  details[open] summary::after { transform: rotate(45deg); }
-  details p { margin-top: 12px; }
-  .faq-arch { border-radius: 999px 999px 0 0; aspect-ratio: 5/6.4; background: linear-gradient(160deg, var(--c5), var(--c4)); display: grid; place-items: center; }
-  .faq-arch img { width: 46%; }
-  @media (max-width: 900px) { .faq { grid-template-columns: 1fr; } .faq-arch { max-width: 280px; } }
-
-  /* contact + footer */
-  .contact { background: var(--c5); color: var(--c1); }
-  .contact .big { display: block; font: 800 clamp(40px, 8vw, 128px)/.95 var(--f1); letter-spacing: -0.035em; text-decoration: none; margin-bottom: clamp(24px, 4svh, 40px); word-break: break-word; }
-  .contact .big:hover { color: var(--c4); }
-  .info { display: flex; flex-wrap: wrap; gap: 14px 48px; font-weight: 500; }
-  .info b { display: block; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
-  footer { background: var(--c3); color: var(--c2); padding: 72px var(--gx) 0; overflow: clip; }
-  .f-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; }
-  .f-lead { font: 700 clamp(26px, 2.6vw, 38px)/1.1 var(--f1); }
-  .f-cols { display: flex; flex-wrap: wrap; gap: 28px 64px; }
-  .f-cols ul { display: grid; gap: 8px; }
-  .f-cols a { text-decoration: none; opacity: .85; } .f-cols a:hover { opacity: 1; color: var(--c5); }
-  .f-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; margin-top: 56px; padding-top: 18px; border-top: 1.5px solid currentColor; font-size: 15px; }
-  .f-mark { margin: 40px 0 0; font: 800 clamp(90px, 24vw, 340px)/.8 var(--f1); letter-spacing: -0.05em; white-space: nowrap;
-    background: linear-gradient(90deg, var(--c5), var(--c4)); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
-
-  /* product tour: real screenshots from the live app, desktop and mobile */
-  .tour-head { background: var(--c6); color: var(--c2); }
-  .tour-head .h2 { margin-bottom: clamp(20px, 3svh, 32px); }
-  .tour-head .lead { opacity: .9; }
-  .fx { padding: clamp(40px, 7svh, 72px) var(--gx); }
-  .fx.on-dark { --fg: var(--c2); --bg: var(--c1); --soft: rgba(255,241,220,.78); --line: rgba(255,241,220,.2); background: var(--bg); color: var(--fg); }
-  .fx.on-ink { --fg: var(--c2); --bg: var(--c3); --soft: rgba(255,241,220,.78); --line: rgba(255,241,220,.2); background: var(--bg); color: var(--fg); }
-  .fx.on-cream { --fg: var(--c3); --bg: var(--c2); --soft: rgba(35,26,61,.78); --line: rgba(35,26,61,.2); background: var(--bg); color: var(--fg); }
-  .fx.on-lav { --fg: var(--c1); --bg: var(--c5); --soft: rgba(20,21,48,.78); --line: rgba(20,21,48,.25); background: var(--bg); color: var(--fg); }
-  .fx-word { font: 800 clamp(28px, 5vw, 84px)/1 var(--f1); letter-spacing: -.035em; margin-bottom: clamp(14px, 2vw, 28px); white-space: nowrap; overflow: hidden; padding-bottom: .06em; }
-  .fx-word .out { color: transparent; -webkit-text-stroke: 2px var(--fg); }
-  .fx-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 4.4vw, 72px); align-items: center; }
-  .fx.flip .fx-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+  /* showcase */
+  .see { background: var(--navy); color: var(--cream); }
+  .see h2 { max-width: 18ch; margin-bottom: 20px; }
+  .see .lead { opacity: .88; margin-bottom: clamp(36px, 5vw, 64px); }
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); }
+  .shot { display: grid; gap: 18px; justify-items: center; text-align: center; }
+  .shot button { all: unset; cursor: zoom-in; display: block; width: min(260px, 100%); border-radius: 36px; }
+  .shot button:focus-visible { outline: 3px solid var(--lav); outline-offset: 4px; }
+  .shot .phone { box-shadow: 0 0 0 2px #2d2f55, 0 30px 60px rgba(167,139,250,.22); transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .shot button:hover .phone { transform: translateY(-6px); }
+  .shot h3 { font-size: 24px; margin-bottom: 6px; }
+  .shot p { font-size: 16px; opacity: .82; max-width: 28ch; margin: 0 auto; }
+  .shot:nth-child(2) { margin-top: 36px; }
+  @media (max-width: 860px) { .shots { grid-template-columns: 1fr; } .shot:nth-child(2) { margin-top: 0; } }
+  .tour { margin-top: clamp(48px, 7vw, 80px); border-top: 1px solid rgba(255,241,220,.22); padding-top: 28px; }
+  .tour > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 12px; font: 700 20px var(--f1); }
+  .tour > summary::-webkit-details-marker { display: none; }
+  .tour > summary::after { content: "+"; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; transition: transform .3s; }
+  .tour[open] > summary::after { transform: rotate(45deg); }
+  .tour-body { display: grid; gap: clamp(48px, 7vw, 88px); padding-top: clamp(32px, 5vw, 56px); }
+  .fx-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(28px, 4.4vw, 64px); align-items: center; }
+  .fx.flip .fx-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
   .fx.flip .fx-media { order: 2; }
   .fx-media, .fx-text { min-width: 0; }
-  .fx-text .eyebrow { color: var(--soft); }
-  .fx-text h3 { font-size: clamp(26px, 2.7vw, 40px); line-height: 1.08; margin-bottom: 18px; }
-  .fx-text p { margin-bottom: 18px; color: var(--soft); }
-  .fx-text ul { display: grid; }
-  .fx-text li { padding: 13px 0; border-top: 1.5px solid var(--line); font-size: 15.5px; color: var(--soft); }
-  .fx-text li b { color: var(--fg); font-weight: 700; }
-  .badge { display: inline-block; margin-left: 10px; padding: 3px 12px; border-radius: var(--pill); background: var(--c4); color: var(--c1); font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+  .fx-text .eyebrow { margin-bottom: 12px; }
+  .fx-text h3 { font-size: clamp(26px, 2.7vw, 38px); line-height: 1.08; margin-bottom: 16px; }
+  .fx-text p { margin-bottom: 16px; opacity: .85; font-size: 16.5px; }
+  .fx-text li { padding: 12px 0; border-top: 1px solid rgba(255,241,220,.2); font-size: 15.5px; opacity: .85; }
+  .fx-text li b { opacity: 1; font-weight: 700; }
   @media (max-width: 900px) { .fx-grid, .fx.flip .fx-grid { grid-template-columns: minmax(0, 1fr); } .fx.flip .fx-media { order: 0; } }
-  .car-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 14px; color: var(--soft); }
-  .car-top b { color: var(--fg); }
-  .seg { display: inline-flex; padding: 4px; border-radius: var(--pill); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .car-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 14px; opacity: .85; }
+  .seg { display: inline-flex; padding: 4px; border-radius: var(--pill); box-shadow: inset 0 0 0 1.5px rgba(255,241,220,.3); }
   .seg button { font: 600 14px var(--f2); border: 0; background: none; color: inherit; padding: 8px 18px; border-radius: var(--pill); cursor: pointer; }
-  .seg button[aria-pressed=true] { background: var(--fg); color: var(--bg); }
+  .seg button[aria-pressed=true] { background: var(--cream); color: var(--navy); }
   .stage { position: relative; }
-  .track { display: flex; align-items: flex-start; gap: 16px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 14px; }
+  .track { display: flex; align-items: flex-start; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 14px; }
   .track::-webkit-scrollbar { display: none; }
   .track[hidden] { display: none; }
   .slide { margin: 0; flex: none; scroll-snap-align: start; cursor: zoom-in; }
-  .slide img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: 14px; background: #000; box-shadow: 0 0 0 1px var(--line), 0 18px 40px rgba(0,0,0,.25); }
-  .slide figcaption { margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--soft); }
-  .shot { position: relative; }
-  .shot-note { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 16px;
-    background: #fff; color: #1f3d2b; border: 2px solid #34c76b; box-shadow: 0 10px 24px rgba(31,61,43,.25); font-weight: 600; line-height: 1.3; text-align: left; }
-  .shot-note .emo { flex: none; font-size: 26px; line-height: 1; filter: drop-shadow(0 3px 2px rgba(0,0,0,.28)); }
-  .track.desktop .shot-note { bottom: 2%; width: 66%; font-size: 15px; }
-  .track.mobile .shot-note { top: 60%; width: 86%; font-size: 11.5px; padding: 8px 10px; gap: 7px; border-radius: 12px; }
-  .track.mobile .shot-note .emo { font-size: 20px; }
-  .track.desktop .slide { width: 100%; }
-  .track.desktop .slide img { aspect-ratio: 16/9; }
+  .slide img { display: block; width: 100%; height: auto; border-radius: 14px; background: #000; box-shadow: 0 0 0 1px rgba(255,241,220,.2); }
+  .slide figcaption { margin-top: 10px; font-size: 14px; font-weight: 600; opacity: .85; }
+  .track.desktop .slide { width: 100%; } .track.desktop .slide img { aspect-ratio: 16/9; }
   .track.mobile { gap: 20px; padding: 4px 2px 8px; }
-  .track.mobile .slide { width: clamp(190px, 17vw, 250px); }
+  .track.mobile .slide { width: clamp(180px, 16vw, 240px); }
   .track.mobile .slide img { aspect-ratio: 390/844; border-radius: 26px; border: 6px solid #000; }
-  .car-btn { position: absolute; top: calc(50% - 22px); width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--fg); color: var(--bg); font-size: 22px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.3); z-index: 2; }
+  .car-btn { position: absolute; top: calc(50% - 22px); width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--cream); color: var(--navy); font-size: 22px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.35); z-index: 2; }
   .car-btn.prev { left: -14px; } .car-btn.next { right: -14px; }
   .car-btn:disabled { opacity: 0; pointer-events: none; }
-  .dots { display: flex; gap: 8px; justify-content: center; margin-top: 14px; }
-  .dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: var(--line); cursor: pointer; }
-  .dots button[aria-current=true] { width: 26px; border-radius: 99px; background: var(--fg); }
-  .soon { border-radius: 18px; padding: clamp(28px, 4vw, 56px); background: var(--c1); color: var(--c2); }
-  .soon strong { display: block; font: 800 clamp(34px, 5vw, 80px)/1 var(--f1); color: var(--c4); margin-bottom: 12px; letter-spacing: -.03em; }
   dialog.lb { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; overflow: visible; }
   dialog.lb::backdrop { background: rgba(10,10,10,.86); }
   dialog.lb img { max-width: 94vw; max-height: 84vh; border-radius: 14px; }
-  .lb-cap { margin-top: 10px; text-align: center; color: var(--c2); font-weight: 600; font-size: 14px; }
+  .lb-cap { margin-top: 10px; text-align: center; color: var(--cream); font-weight: 600; font-size: 14px; }
 
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  /* trust */
+  .trustband { background: var(--soft); }
+  .trustband .wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+  .trustband h2 { max-width: 12ch; }
+  .tlist { display: grid; }
+  .tlist li { display: grid; grid-template-columns: 40px 1fr; gap: 18px; padding: 24px 0; border-top: 1px solid rgba(35,26,61,.22); }
+  .tlist li:last-child { border-bottom: 1px solid rgba(35,26,61,.22); }
+  .tlist .ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: var(--cream); font-weight: 800; }
+  .tlist h3 { font-size: 22px; line-height: 1.15; margin-bottom: 6px; }
+  .tlist p { font-size: 16.5px; }
+  @media (max-width: 860px) { .trustband .wrap { grid-template-columns: 1fr; } }
+
+  /* who */
+  .who { background: var(--cream); text-align: center; }
+  .who h2 { max-width: 18ch; margin: 0 auto 16px; }
+  .who .lead { margin: 0 auto clamp(28px, 4vw, 44px); }
+  .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 900px; margin: 0 auto; }
+  .tags li { padding: 12px 24px; border-radius: var(--pill); background: var(--soft); box-shadow: inset 0 0 0 1.5px var(--ink); font-weight: 600; }
+  .tags li:nth-child(4n+1) { background: var(--lav); box-shadow: none; }
+  .tags li:nth-child(4n+3) { background: var(--coral); box-shadow: none; }
+
+  /* offer */
+  .offer { background: var(--navy); color: var(--cream); }
+  .offer h2 { max-width: 22ch; margin-bottom: clamp(32px, 5vw, 56px); }
+  .offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .plan { border-radius: 36px; padding: clamp(28px, 4vw, 52px); display: flex; flex-direction: column; gap: 20px; }
+  .plan.a { background: var(--cream); color: var(--ink); }
+  .plan.b { background: var(--lav); color: var(--navy); }
+  .plan .tagline { font: 800 15px var(--f1); letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .plan h3 { font-size: clamp(30px, 3.2vw, 44px); }
+  .plan ul { border-top: 1.5px solid currentColor; }
+  .plan li { padding: 12px 0; border-bottom: 1px solid rgba(35,26,61,.25); display: flex; gap: 12px; font-size: 16.5px; }
+  .plan li::before { content: "✓"; font-weight: 800; color: var(--coral); }
+  .plan.b li::before { color: var(--navy); }
+  .plan .cta { margin-top: auto; padding-top: 8px; }
+  @media (max-width: 860px) { .offers { grid-template-columns: 1fr; } }
+
+  /* faq */
+  .faq { background: var(--soft); }
+  .faq .wrap { display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+  .side { position: sticky; top: 110px; display: grid; gap: 20px; justify-items: start; } .side h2, .side .eyebrow { margin-bottom: 0; } .side .lead { font-size: 18px; }
+  details.q { border-top: 1px solid rgba(35,26,61,.3); padding: 22px 0; }
+  details.q:last-of-type { border-bottom: 1px solid rgba(35,26,61,.3); }
+  details.q summary { cursor: pointer; font: 700 22px var(--f1); letter-spacing: -.01em; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  details.q summary::-webkit-details-marker { display: none; }
+  details.q summary::after { content: "+"; transition: transform .3s; }
+  details.q[open] summary::after { transform: rotate(45deg); }
+  details.q p { margin-top: 12px; max-width: 58ch; }
+  @media (max-width: 860px) { .faq .wrap { grid-template-columns: 1fr; } .side { position: static; } }
+
+  /* closing CTA */
+  .close { background: var(--coral); color: var(--navy); text-align: center; }
+  .close h2 { font-size: clamp(40px, 7vw, 100px); line-height: .96; max-width: 14ch; margin: 0 auto 20px; }
+  .close .lead { margin: 0 auto 32px; }
+  .close .cta { justify-content: center; }
+  .close .btn.sales { background: var(--navy); color: var(--cream); } .close .btn.sales::before { background: var(--cream); }
+  .close .btn.sales:hover, .close .btn.sales:focus-visible { color: var(--navy); }
+  .close .btn.ghost::before { background: var(--navy); }
+  .dev { margin-top: clamp(40px, 6vw, 64px); padding-top: 24px; border-top: 1.5px solid rgba(20,21,48,.35); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 24px; font-weight: 500; }
+
+  footer { background: var(--ink); color: var(--cream); padding: clamp(48px, 6vw, 72px) var(--gx) 0; overflow: clip; }
+  .f-in { max-width: var(--max); margin: 0 auto; }
+  .f-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .f-top ul { display: grid; gap: 10px; align-content: start; }
+  .f-top a { text-decoration: none; opacity: .85; } .f-top a:hover { opacity: 1; color: var(--lav); }
+  .f-h { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; opacity: .55; margin-bottom: 4px; }
+  .f-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; margin-top: clamp(32px, 4vw, 48px); padding-top: 18px; border-top: 1px solid rgba(255,241,220,.25); font-size: 15px; }
+  .f-mark { margin-top: clamp(16px, 3vw, 32px); font: 800 22vw/.82 var(--f1); letter-spacing: -0.05em; white-space: nowrap; width: 100%; padding-bottom: .05em;
+    background: linear-gradient(90deg, var(--lav), var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
+  @media (max-width: 640px) { .f-top { grid-template-columns: 1fr 1fr; } .f-top ul:last-child { grid-column: 1 / -1; } }
+
+  /* motion */
+  .bar { position: fixed; z-index: 40; top: 0; left: 0; height: 4px; width: 100%; background: linear-gradient(90deg, var(--lav), var(--coral)); transform: scaleX(0); transform-origin: 0 50%; }
+  @keyframes up { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+  @keyframes arch { from { opacity: 0; transform: translateY(60px) scale(.88); } to { opacity: 1; transform: none; } }
+  @keyframes floaty { 50% { transform: translateY(-14px); } }
+  @keyframes drift { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(40px,-30px) scale(1.12); } 100% { transform: translate(0,0) scale(1); } }
+  @keyframes shine { to { background-position: 200% 0; } }
+  @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(240,100,79,.65); } 100% { box-shadow: 0 0 0 16px rgba(240,100,79,0); } }
+  @keyframes mq { to { transform: translateX(-50%); } }
+  .hero-copy > * { animation: up .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-copy > :nth-child(1) { animation-delay: .1s; } .hero-copy > :nth-child(2) { animation-delay: .22s; } .hero-copy > :nth-child(3) { animation-delay: .38s; }
+  .hero-copy > :nth-child(4) { animation-delay: .52s; } .hero-copy > :nth-child(5) { animation-delay: .66s; }
+  .hero-art::before { animation: arch 1.1s cubic-bezier(.2,.7,.2,1) .2s both; }
+  .hero-art .phone { animation: up 1s cubic-bezier(.2,.7,.2,1) .45s both, floaty 6s ease-in-out 1.6s infinite; }
+  .chip.a { animation: up .8s ease 1s both, floaty 5s ease-in-out 1.8s infinite; } .chip.b { animation: up .8s ease 1.2s both, floaty 7s ease-in-out 2.2s infinite reverse; }
+  .hero h1 .grad, .close h2 .grad { background-size: 200% 100%; animation: shine 5s linear infinite; background-image: linear-gradient(90deg, var(--lav), var(--coral), var(--lav)); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; pointer-events: none; animation: drift 14s ease-in-out infinite; }
+  .blob.b1 { width: 360px; height: 360px; background: var(--lav); top: 8%; left: -6%; } .blob.b2 { width: 300px; height: 300px; background: var(--coral); bottom: -6%; left: 40%; animation-delay: -6s; opacity: .35; }
+  .hero .wrap, .close .wrap { position: relative; z-index: 1; } .hero, .close { position: relative; overflow: clip; }
+  .blob.b3 { width: 420px; height: 420px; background: var(--lav); top: -10%; right: -6%; opacity: .5; } .blob.b4 { width: 320px; height: 320px; background: var(--cream); bottom: -12%; left: -4%; opacity: .45; animation-delay: -5s; }
+  .hero-art { will-change: transform; }
+  .screens { position: relative; border-radius: 34px; overflow: hidden; aspect-ratio: 390/844; background: #000; }
+  .screens img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; opacity: 0; transform: scale(1.04); transition: opacity .9s ease, transform 1.6s ease; }
+  .screens img.on { opacity: 1; transform: none; }
+  .nav .btn.sales { animation: ring 2.4s ease-out infinite; }
+  .marquee { background: var(--navy); color: var(--cream); overflow: hidden; padding: 20px 0; border-block: 1px solid rgba(255,241,220,.15); }
+  .mq-track { display: flex; width: max-content; animation: mq 32s linear infinite; }
+  .marquee:hover .mq-track { animation-play-state: paused; }
+  .mq-track span { font: 800 clamp(22px, 3vw, 34px)/1 var(--f1); letter-spacing: -.02em; padding: 0 28px; white-space: nowrap; display: inline-flex; align-items: center; gap: 56px; }
+  .mq-track span::after { content: "✦"; color: var(--coral); font-size: .7em; }
+  .mq-track span:nth-child(3n+2) { color: var(--lav); }
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+  .w > span { display: inline-block; transform: translateY(115%) rotate(4deg); transform-origin: 0 100%; transition: transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i) * 70ms); }
+  .rv.in .w > span { transform: none; }
+  .js .rv.split { opacity: 1; transform: none; }
+  .js .rv { transition-delay: var(--d, 0s); }
+  .js .card.rv.in, .js .plan.rv.in, .js .steps li.rv.in { transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s; }
+  .js .card.rv.in:hover { transform: translateY(-10px) rotate(-.6deg); box-shadow: 0 24px 40px rgba(20,21,48,.22); }
+  .js .plan.rv.in:hover { transform: translateY(-8px); box-shadow: 0 30px 50px rgba(0,0,0,.35); }
+  .js .steps li.rv.in:hover { transform: translateY(-8px); }
+  .steps img { transition: box-shadow .4s; } .steps li:hover img { box-shadow: 0 22px 36px rgba(20,21,48,.3); }
+  .steps figcaption b { transition: transform .4s cubic-bezier(.3,1.6,.5,1), background .3s; } .steps li:hover figcaption b { transform: scale(1.3) rotate(-8deg); background: var(--coral); }
+  .shot button { will-change: transform; }
+  .shot .phone { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out, box-shadow .4s; }
+  .shot button:hover .phone { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale(1.03); box-shadow: 0 0 0 2px #2d2f55, 0 40px 80px rgba(167,139,250,.4); }
+  .tags li { transition: transform .35s cubic-bezier(.3,1.6,.5,1); } .tags li:hover { transform: translateY(-4px) rotate(-2deg) scale(1.06); }
+  .tlist .ic { transition: transform .5s cubic-bezier(.3,1.6,.5,1), background .3s; } .tlist li:hover .ic { transform: scale(1.2) rotate(-10deg); background: var(--coral); }
+  .tour > summary:hover::after { background: var(--cream); color: var(--navy); }
+  @media (prefers-reduced-motion: reduce) { .hero-copy > *, .hero-art::before, .hero-art .phone, .chip, .blob, .nav .btn.sales, .mq-track, .hero h1 .grad { animation: none !important; } .w > span { transform: none; } .screens img { transition: none; } .bar { display: none; } }
+
+  /* reveal */
+  .js .rv { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .js .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .js .rv { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar" id="bar" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
   <a href="#top" aria-label="Fol.io home"><img src="folio-lockup-dark.png" alt="Fol.io"></a>
   <ul>
     <li><a href="#how">How it works</a></li>
-    <li><a href="#library">Library</a></li>
-    <li><a href="#tour">Tour</a></li>
-    <li><a href="#built">Built on</a></li>
-    <li><a href="#status">Status</a></li>
+    <li><a href="#see">See it</a></li>
+    <li><a href="#privacy">Privacy</a></li>
+    <li><a href="#access">Get access</a></li>
     <li><a href="#faq">FAQ</a></li>
   </ul>
-  <div class="nav-cta"><a class="nav-signin" href="https://folio-phi-hazel.vercel.app" target="_blank" rel="noopener">Open the app</a><a class="btn" href="https://forms.cloud.microsoft/r/mYv7NbYgfV" target="_blank" rel="noopener">New user consent form</a></div>
+  <div class="nav-cta">
+    <a class="nav-app" href="https://folio-phi-hazel.vercel.app" target="_blank" rel="noopener">Sign in</a>
+    <a class="btn sales sm" href="mailto:kartikeyadubey1997@outlook.com?subject=Fol.io%20sales%20enquiry&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20talk%20about%20Fol.io.%0A%0AName%3A%20%0ACompany%20(optional)%3A%20%0AWhat%20I%27m%20looking%20for%3A%20%0A">Talk to sales</a>
+  </div>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="hero-head">
-      <div class="eyebrow">Live, in early access</div>
-      <h1>Send a reel. <em>Fol.io keeps it</em> and files it.</h1>
-      <p class="lead">You save reels and never find them again. Send them to Fol.io instead. We keep them, work out what they're about and sort them for you. It's that easy!</p>
-      <div class="cta">
-        <a class="btn" href="https://forms.cloud.microsoft/r/mYv7NbYgfV" target="_blank" rel="noopener">New user consent form</a>
-        <a class="btn ghost" href="https://folio-phi-hazel.vercel.app" target="_blank" rel="noopener">Open the app</a>
-        <a class="link" href="#how">See how it works</a>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">Now in early access · free</div>
+        <h1>Never lose a saved reel <span class="grad">again.</span></h1>
+        <p class="lead">Send any reel or post to Fol.io on Instagram. We keep it, understand it and file it into a private library you can search in seconds.</p>
+        <div class="cta">
+          <a class="btn sales" href="mailto:kartikeyadubey1997@outlook.com?subject=Fol.io%20sales%20enquiry&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20talk%20about%20Fol.io.%0A%0AName%3A%20%0ACompany%20(optional)%3A%20%0AWhat%20I%27m%20looking%20for%3A%20%0A">Talk to sales</a>
+          <a class="btn ghost" href="https://forms.cloud.microsoft/r/mYv7NbYgfV" target="_blank" rel="noopener">Join early access</a>
+        </div>
+        <ul class="trust">
+          <li>Works inside Instagram</li>
+          <li>Private by default</li>
+          <li>Free while in early access</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <div class="phone"><div class="screens" id="heroScreens">
+          <img class="on" src="images/folio/mobile/overview-1-dashboard.webp" width="780" height="1688" alt="The Fol.io Overview on a phone: search, colourful topic tiles and recently saved posts">
+          <img src="images/folio/mobile/library-1-list.webp" width="780" height="1688" alt="The Fol.io Library on a phone">
+          <img src="images/folio/mobile/clusters-1-list.webp" width="780" height="1688" alt="Fol.io groups on a phone">
+        </div></div>
+        <div class="chip a" aria-hidden="true"><i>✓</i>Saved to your library</div>
+        <div class="chip b" aria-hidden="true"><i>✦</i>Filed under Travel</div>
       </div>
     </div>
-    <div class="easy">
-      <p class="easy-label"><em>Four taps, that's all.</em></p>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="mq-track">
+    <span>Travel ideas</span><span>Recipes</span><span>Products to buy</span><span>Workouts</span><span>Study notes</span><span>Places to visit</span><span>Gift ideas</span>
+    <span>Travel ideas</span><span>Recipes</span><span>Products to buy</span><span>Workouts</span><span>Study notes</span><span>Places to visit</span><span>Gift ideas</span>
+  </div></div>
+
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="eyebrow rv">Why Fol.io</div>
+      <h2 class="rv">Saving is easy. Finding it later is the hard part.</h2>
+      <p class="lead rv">Most people have hundreds of saved reels they never open again. Fol.io turns that pile into something you actually use.</p>
+      <div class="cards">
+        <article class="card rv"><div class="num">01</div><h3>Find it in seconds</h3><p>Search by keyword, tag or place instead of scrolling through everything you ever saved.</p></article>
+        <article class="card rv"><div class="num">02</div><h3>Nothing to organise</h3><p>Every save is read and filed into a group like Travel or Food. You never sort a thing by hand.</p></article>
+        <article class="card rv"><div class="num">03</div><h3>Yours alone</h3><p>Your library is private. Download or delete everything whenever you like.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="how-head rv">
+        <div><div class="eyebrow">How it works</div><h2>Four taps. That's all.</h2></div>
+        <p class="lead">Share a reel to Fol.io the same way you would send it to a friend. We take it from there.</p>
+      </div>
       <ol class="steps">
-        <li><figure><img src="images/folio/steps/step-1-share.webp" alt="An Instagram reel with the share button circled" width="420" height="909" loading="eager"><figcaption><b>1</b>Tap share</figcaption></figure></li>
-        <li><figure><img src="images/folio/steps/step-2-select.webp" alt="The Instagram share sheet with getfol.io selected" width="420" height="909"><figcaption><b>2</b>Choose Fol.io</figcaption></figure></li>
-        <li><figure><img src="images/folio/steps/step-3-reply.webp" alt="The getfol.io chat replying Saved to your Fol.io library" width="420" height="909"><figcaption><b>3</b>Fol.io replies</figcaption></figure></li>
-        <li><figure><img src="images/folio/steps/step-4-page.webp" alt="The getfol.io Instagram profile page" width="420" height="909"><figcaption><b>4</b>The Fol.io page</figcaption></figure></li>
+        <li class="rv"><figure><img src="images/folio/steps/step-1-share.webp" alt="An Instagram reel with the share button circled" width="420" height="909"><figcaption><b>1</b>Tap share</figcaption></figure></li>
+        <li class="rv"><figure><img src="images/folio/steps/step-2-select.webp" alt="The Instagram share sheet with getfol.io selected" width="420" height="909"><figcaption><b>2</b>Choose Fol.io</figcaption></figure></li>
+        <li class="rv"><figure><img src="images/folio/steps/step-3-reply.webp" alt="The getfol.io chat replying Saved to your Fol.io library" width="420" height="909"><figcaption><b>3</b>Get a reply</figcaption></figure></li>
+        <li class="rv"><figure><img src="images/folio/steps/step-4-page.webp" alt="The getfol.io Instagram profile page" width="420" height="909"><figcaption><b>4</b>Find it later</figcaption></figure></li>
       </ol>
     </div>
   </section>
 
-  <section class="cols" id="how">
-    <div class="cols-head">
-      <div class="eyebrow">How it works</div>
-      <h2 class="h2">Five steps from reel to library.</h2>
-    </div>
-    <div class="col-grid">
-      <article class="col"><div><div class="num">01</div><h3>Send</h3><p>Share a reel or post with @getfol.io on Instagram, or paste a link. Shares from any chat work.</p></div></article>
-      <article class="col"><div><div class="num">02</div><h3>Keep</h3><p>We save it straight away, so nothing gets lost along the way.</p></div></article>
-      <article class="col"><div><div class="num">03</div><h3>Understand</h3><p>We read the caption and your note to work out what it is about: a title, a short summary, tags and places.</p></div></article>
-      <article class="col"><div><div class="num">04</div><h3>Sort</h3><p>Each save goes into a group like Travel or Food. If nothing fits, we make a new one.</p></div></article>
-      <article class="col"><div><div class="num">05</div><h3>Reply</h3><p>You get a short message back on Instagram: saved, sorted, or what we need from you.</p></div></article>
+  <section class="see on-dark" id="see">
+    <div class="wrap">
+      <div class="eyebrow rv">See it</div>
+      <h2 class="rv">Your whole library, one clear view.</h2>
+      <p class="lead rv">Real screens from the live app, shown with sample data. Tap any screen to enlarge it.</p>
+      <div class="shots" id="shots"></div>
+
+      <details class="tour rv" id="tour">
+        <summary>Explore the full product tour</summary>
+        <div class="tour-body" id="tourBlocks"></div>
+      </details>
     </div>
   </section>
 
-  <section class="library" id="library">
-    <div class="phone-wrap" aria-hidden="true">
-      <div class="phone"><div class="screen" style="padding:0;background:#000"><img src="images/folio/mobile/overview-1-dashboard.webp" alt="The Fol.io Overview on a phone: search, colourful cluster tiles and recently saved posts" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block"></div></div>
-    </div>
-    <div class="parts">
-      <div class="part"><div class="num">What you keep</div><h3>Links and meaning, not media.</h3><p>We keep the link, the caption and a short summary of what the post is about. We never copy the video, audio or images, so the original stays with its creator.</p></div>
-      <div class="part"><div class="num">What it adds</div><h3>Structure from a caption.</h3><p>A travel reel yields places and duration; a recipe yields dishes and ingredients; a product yields names and attributes. Items filed together make a library you can actually search.</p></div>
-      <div class="part"><div class="num">What stays yours</div><h3>Private by default.</h3><p>Your library is yours alone. No one else sees what you save, and you can download or delete everything whenever you like.</p></div>
-    </div>
-  </section>
-
-  <section class="tour-head" id="tour">
-    <div class="eyebrow">Product tour</div>
-    <h2 class="h2">Every screen, on desktop and phone.</h2>
-    <p class="lead">Six areas of the product with desktop and mobile screenshots of the live app, shown with sample data. Use the toggle on any carousel to switch between desktop and mobile; click an image to enlarge it.</p>
-  </section>
-  <div id="tourBlocks"></div>
-
-  <section class="built" id="built">
-    <div class="eyebrow">Built on</div>
-    <h2 class="h2">Built on trusted platforms.</h2>
-    <p class="lead built-lead">Fol.io runs on popular, proven third-party platforms for hosting, storage, messaging and AI, so it stays quick and dependable without us running servers of our own.</p>
-    <div class="arches">
-      <article class="arch"><h3>Dependable</h3><p>Your saves are stored first, so nothing is lost if something goes wrong along the way.</p></article>
-      <article class="arch"><h3>Private</h3><p>Each person's library is kept separate. What you save is seen by you alone.</p></article>
-      <article class="arch"><h3>Ready to grow</h3><p>Built on services that scale, so more people can join without slowing things down.</p></article>
-    </div>
-    <p class="dev-note">Developer, or looking to collaborate? <a class="btn" href="mailto:kartikeyadubey1997@outlook.com?subject=Fol.io%20collaboration&amp;body=Hi%20Kartikeya%2C%0A%0A">Contact the developer</a></p>
-  </section>
-
-  <section class="manifesto">
-    <div class="eyebrow">Point of view</div>
-    <div class="lines">
-      <p class="struck">Another bookmark folder.</p>
-      <p class="struck">Another pile of screenshots.</p>
-      <p class="struck">Another “save for later”.</p>
-      <p>A library that knows what is in it.</p>
-    </div>
-    <div class="two">
-      <p>Saving is easy and finding is not. Most people have hundreds of saved reels they never open again, because nothing tells them what each one holds.</p>
-      <p>Fol.io treats the content as the point. It reads what a post is about, files it for you and lets you come back by topic, place or product instead of by memory.</p>
+  <section class="trustband" id="privacy">
+    <div class="wrap">
+      <div class="side"><div class="eyebrow rv">Privacy</div><h2 class="rv">Built to be trusted.</h2><p class="lead rv">Your library is private and stays yours. Here is exactly what we keep, and what we never touch.</p><div class="cta rv"><a class="btn" href="https://forms.cloud.microsoft/r/mYv7NbYgfV" target="_blank" rel="noopener">Join early access</a></div></div>
+      <ul class="tlist">
+        <li class="rv"><span class="ic" aria-hidden="true">1</span><div><h3>We keep the meaning, not the media</h3><p>We store the link, the caption and a short summary. We never copy the video, audio or images, so the original stays with its creator.</p></div></li>
+        <li class="rv"><span class="ic" aria-hidden="true">2</span><div><h3>Only your Instagram username</h3><p>That is all we ask about you on Instagram. We do not access your Instagram data or account.</p></div></li>
+        <li class="rv"><span class="ic" aria-hidden="true">3</span><div><h3>Take it or delete it, any time</h3><p>Download a copy of everything, or delete your account and all of it, from your settings.</p></div></li>
+      </ul>
     </div>
   </section>
 
-  
-  <section class="status" id="status">
-    <div class="eyebrow">Status</div>
-    <h2 class="h2">Early access.</h2>
-    <p class="lead status-lead">We're in early testing and looking for people who actively use Instagram content to revisit. It's free for you.</p>
-    <div class="plans">
-      <article class="plan live">
-        <div class="num">Live</div>
-        <ul>
-          <li>Save reels and posts by message or link</li>
-          <li>Automatic sorting into groups you can edit</li>
-          <li>Search, notes and your own filters</li>
-          <li>Download or delete your data any time</li>
-        </ul>
-        <div class="cta"><a class="btn" href="https://forms.cloud.microsoft/r/mYv7NbYgfV" target="_blank" rel="noopener">New user consent form</a><a class="link" href="https://folio-phi-hazel.vercel.app" target="_blank" rel="noopener">User Sign in</a></div>
-      </article>
+  <section class="who" id="who">
+    <div class="wrap">
+      <h2 class="rv">For anyone who saves more than they can remember.</h2>
+      <p class="lead rv">If you save it to come back to, Fol.io is for you.</p>
+      <ul class="tags rv"><li>Travel ideas</li><li>Recipes</li><li>Products to buy</li><li>Workouts</li><li>Study material</li><li>Places to visit</li><li>Gift ideas</li><li>Inspiration</li></ul>
+    </div>
+  </section>
+
+  <section class="offer on-dark" id="access">
+    <div class="wrap">
+      <div class="eyebrow rv">Get access</div>
+      <h2 class="rv">Start free, or let's talk.</h2>
+      <div class="offers">
+        <article class="plan a rv">
+          <div class="tagline">For you</div>
+          <h3>Join early access</h3>
+          <p>Fol.io is free while we're in early access. Fill in a short form and we'll help you get set up.</p>
+          <ul><li>Save reels and posts in one message</li><li>Automatic sorting you can edit</li><li>Search, notes and filters</li></ul>
+          <div class="cta"><a class="btn" href="https://forms.cloud.microsoft/r/mYv7NbYgfV" target="_blank" rel="noopener">Join early access</a><a class="link" href="https://folio-phi-hazel.vercel.app" target="_blank" rel="noopener">Already joined? Sign in</a></div>
+        </article>
+        <article class="plan b rv">
+          <div class="tagline">For teams, creators &amp; brands</div>
+          <h3>Talk to sales</h3>
+          <p>Want Fol.io for your team, community or business? Tell us what you have in mind and we'll reply personally.</p>
+          <ul><li>A direct line to the people building it</li><li>Help shaping how it fits your needs</li><li>A personal reply, not a ticket queue</li></ul>
+          <div class="cta"><a class="btn sales" href="mailto:kartikeyadubey1997@outlook.com?subject=Fol.io%20sales%20enquiry&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20talk%20about%20Fol.io.%0A%0AName%3A%20%0ACompany%20(optional)%3A%20%0AWhat%20I%27m%20looking%20for%3A%20%0A">Talk to sales</a></div>
+        </article>
+      </div>
     </div>
   </section>
 
   <section class="faq" id="faq">
-    <div>
-      <h2 class="h2">Questions.</h2>
-      <details><summary>Who is Fol.io for?</summary><p>Anyone who saves a lot of Instagram content and wants it findable later: travel ideas, recipes, products, workouts, study material.</p></details>
-      <details><summary>Does it store my videos?</summary><p>No. We keep the link, the caption and a short summary of what the post is about. The original stays on Instagram, and no video, audio or image is copied.</p></details>
-      <details><summary>Can other users see my saves?</summary><p>No. Your saves, notes and clusters are private to you.</p></details>
-      <details><summary>How do I get access?</summary><p>Fol.io is in early testing and free for volunteers. <a class="link" href="https://forms.cloud.microsoft/r/mYv7NbYgfV" target="_blank" rel="noopener">Fill in the short volunteer form</a> and we will contact you to help set up your access. After that you can create your account.</p></details>
-      <details><summary>Is this connected to DexAI?</summary><p>Fol.io grew out of what I learned building DexAI, my earlier project. Different product, same care. <a class="link" href="dexai.html">See DexAI</a>.</p></details>
+    <div class="wrap">
+      <div class="side"><h2 class="rv">Questions, answered.</h2><p class="lead rv">Can't find what you need? Ask us directly.</p><div class="cta rv"><a class="btn sales" href="mailto:kartikeyadubey1997@outlook.com?subject=Fol.io%20sales%20enquiry">Talk to sales</a></div></div>
+      <div>
+        <details class="q"><summary>Does Fol.io store my videos?</summary><p>No. We keep the link, the caption and a short summary of what the post is about. The original stays on Instagram.</p></details>
+        <details class="q"><summary>Can other people see what I save?</summary><p>No. Your saves, notes and groups are private to you.</p></details>
+        <details class="q"><summary>What does it cost?</summary><p>Nothing while we're in early access. If that changes we will tell you well before it does.</p></details>
+        <details class="q"><summary>How do I get started?</summary><p><a class="link" href="https://forms.cloud.microsoft/r/mYv7NbYgfV" target="_blank" rel="noopener">Fill in the short early access form</a> and we'll contact you to help set up your account.</p></details>
+        <details class="q"><summary>Who is behind Fol.io?</summary><p>Fol.io is built by Kartikeya Dubey. It grew out of what I learned building <a class="link" href="dexai.html">DexAI</a>, my earlier project. <a class="link" href="index.html">About the developer</a>.</p></details>
+      </div>
     </div>
-    <div class="faq-arch" aria-hidden="true"><img src="folio-mark.png" alt=""></div>
   </section>
 
-  <section class="contact" id="contact">
-    <div class="eyebrow">Get in touch</div>
-    <a class="big" href="mailto:kartikeyadubey1997@outlook.com">Say hello to Kartikeya</a>
-    <div class="info">
-      <div><b>Email</b><a class="link" href="mailto:kartikeyadubey1997@outlook.com">kartikeyadubey1997@outlook.com</a></div>
-      <div><b>Portfolio</b><a class="link" href="index.html">kartikeya-dubey.github.io</a></div>
+  <section class="close" id="contact">
+    <div class="blob b3" aria-hidden="true"></div><div class="blob b4" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 class="rv">Send it once. Find it forever.</h2>
+      <p class="lead rv">Join early access for free, or talk to us about Fol.io for your team.</p>
+      <div class="cta rv">
+        <a class="btn sales" href="mailto:kartikeyadubey1997@outlook.com?subject=Fol.io%20sales%20enquiry&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20talk%20about%20Fol.io.%0A%0AName%3A%20%0ACompany%20(optional)%3A%20%0AWhat%20I%27m%20looking%20for%3A%20%0A">Talk to sales</a>
+        <a class="btn ghost" href="https://forms.cloud.microsoft/r/mYv7NbYgfV" target="_blank" rel="noopener">Join early access</a>
+      </div>
+      <p class="dev rv">Developer, or looking to collaborate?
+        <a class="btn ghost sm" href="mailto:kartikeyadubey1997@outlook.com?subject=Fol.io%20developer%20enquiry&amp;body=Hi%20Kartikeya%2C%0A%0A">Contact the developer</a></p>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="f-top">
-    <p class="f-lead">Send it once. Find it forever.</p>
-    <div class="f-cols">
-      <ul><li><a href="#how">How it works</a></li><li><a href="#tour">Product tour</a></li><li><a href="#built">Built on</a></li><li><a href="#status">Status</a></li></ul>
-      <ul><li><a href="index.html">About developer</a></li><li><a href="dexai.html">DexAI</a></li><li><a href="https://forms.cloud.microsoft/r/mYv7NbYgfV" target="_blank" rel="noopener">New user consent form</a></li><li><a href="https://folio-phi-hazel.vercel.app" target="_blank" rel="noopener">User sign in</a></li></ul>
+  <div class="f-in">
+    <div class="f-top">
+      <ul><li class="f-h">Explore</li><li><a href="#how">How it works</a></li><li><a href="#see">See it</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#faq">FAQ</a></li></ul>
+      <ul><li class="f-h">Get started</li><li><a href="https://folio-phi-hazel.vercel.app" target="_blank" rel="noopener">Sign in</a></li><li><a href="https://forms.cloud.microsoft/r/mYv7NbYgfV" target="_blank" rel="noopener">Join early access</a></li><li><a href="mailto:kartikeyadubey1997@outlook.com?subject=Fol.io%20sales%20enquiry">Talk to sales</a></li></ul>
+      <ul><li class="f-h">The developer</li><li><a href="index.html">About the developer</a></li><li><a href="dexai.html">DexAI</a></li><li><a href="mailto:kartikeyadubey1997@outlook.com?subject=Fol.io%20developer%20enquiry">Contact the developer</a></li></ul>
     </div>
+    <div class="f-base"><p>© 2026 Kartikeya Dubey</p><a class="link" href="#top">Back to top ↑</a></div>
+    <div class="f-mark" id="fmark" aria-hidden="true">fol.io</div>
   </div>
-  <div class="f-base">
-    <p>© 2026 Kartikeya Dubey</p>
-    <a class="link" href="#top">Back to top ↑</a>
-  </div>
-  <div class="f-mark" aria-hidden="true">fol.io</div>
 </footer>
-
-<script>
-  (function () {
-    var nav = document.getElementById('nav'), last = 0;
-    addEventListener('scroll', function () {
-      var y = scrollY;
-      nav.classList.toggle('hide', y > last && y > 200);
-      last = y;
-    }, { passive: true });
-  })();
-</script>
 
 <dialog class="lb" id="lb" aria-label="Screenshot preview"><img id="lbImg" alt=""><div class="lb-cap" id="lbCap"></div></dialog>
 
@@ -437,34 +489,79 @@
   var IMG = 'images/folio/';
   function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
 
+  /* lightbox */
   var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
   lb.addEventListener('click', function () { lb.close(); });
   function openLb(src, cap) { lbImg.src = src; lbImg.alt = cap; lbCap.textContent = cap; lb.showModal(); }
 
+  /* showcase: three screens */
+  var SHOTS = [
+    ['overview-1-dashboard', 'Overview', 'Every topic at a glance, with your latest saves.'],
+    ['library-1-list', 'Library', 'Search, filter and add notes to anything you saved.'],
+    ['clusters-1-list', 'Groups', 'One-word groups like Food and Travel that you control.']
+  ];
+  var shots = document.getElementById('shots');
+  SHOTS.forEach(function (s) {
+    var f = el('div', 'shot rv'), b = el('button'), p = el('div', 'phone'), img = new Image();
+    b.type = 'button'; b.setAttribute('aria-label', 'Enlarge the ' + s[1] + ' screen');
+    img.src = IMG + 'mobile/' + s[0] + '.webp'; img.alt = 'The Fol.io ' + s[1] + ' screen on a phone'; img.width = 780; img.height = 1688;
+    p.append(img); b.append(p); b.onclick = function () { openLb(img.src, s[1]); };
+    f.append(b, el('div', '', '<h3>' + s[1] + '</h3><p>' + s[2] + '</p>'));
+    shots.append(f);
+  });
+
+
+  /* hero screen cycle */
+  var hs = document.querySelectorAll('#heroScreens img'), hi = 0;
+  if (hs.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function () { hs[hi].classList.remove('on'); hi = (hi + 1) % hs.length; hs[hi].classList.add('on'); }, 3200);
+
+  /* scroll progress + parallax */
+  var bar = document.getElementById('bar'), art = document.querySelector('.hero-art'), pxs = Array.prototype.slice.call(document.querySelectorAll('.shot button')), tick = false;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function onScroll() {
+    tick = false;
+    var max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+    if (still) return;
+    if (art && scrollY < innerHeight * 1.2) art.style.transform = 'translateY(' + (scrollY * 0.12) + 'px)';
+    pxs.forEach(function (b, i) {
+      var r = b.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      var off = (r.top + r.height / 2 - innerHeight / 2) * (i === 1 ? -0.06 : 0.1);
+      b.style.transform = 'translateY(' + off.toFixed(1) + 'px)';
+    });
+  }
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  /* 3D tilt on showcase phones */
+  if (!still) document.querySelectorAll('.shot button').forEach(function (b) {
+    var p = b.firstChild;
+    b.addEventListener('mousemove', function (e) { var r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; p.style.setProperty('--ry', (x * 16) + 'deg'); p.style.setProperty('--rx', (-y * 12) + 'deg'); });
+    b.addEventListener('mouseleave', function () { p.style.setProperty('--ry', '0deg'); p.style.setProperty('--rx', '0deg'); });
+  });
+
+  /* full tour (collapsed by default) */
   var FEATURES = [
-    { bg: 'on-dark', w: ['Set', 'up'], tag: 'Account', title: 'An account and a three-step setup',
-      text: 'Sign up with your email and confirm it with a link. Then two quick steps: tell us your Instagram username and follow @getfol.io. Fol.io only asks you for your Instagram username, nothing more. It does not access your Instagram data or account.',
-      points: [['Email confirmation', 'a link in your inbox, with a resend button if it goes missing.'], ['Instagram username', 'the only thing asked about you on Instagram, so messages sent to the account can be matched to you. Nothing more, and no access to your data or account.'], ['Follow check', 'if you do not follow @getfol.io, Instagram may not deliver your messages, so this shows up as a task on the Actions tab instead of blocking you.']],
-      slides: [['auth-1-login', 'Sign in'], ['auth-2-signup', 'Create account'], ['setup-1-handle', 'Setup: Instagram username', 'Only your Instagram username. Nothing more. We never access your data or account.'], ['setup-2-follow', 'Setup: follow @getfol.io']] },
-    { bg: 'on-cream', w: ['Over', 'view'], tag: 'Overview', title: 'Your library at a glance',
-      text: 'The first screen after sign-in: a search box, one colourful tile per cluster, and your latest saves. Tap a tile to see that cluster\'s newest saves. When something needs you, an amber tile comes first.',
-      points: [['Cluster tiles', 'a colour and emoji per cluster, the count, and a small "+N" for saves new this week.'], ['User Action tile', 'an amber tile with the number of open tasks. It opens the Actions page.'], ['Recently saved', 'one row per save, showing every cluster it was filed under.']],
-      slides: [['overview-1-dashboard', 'Overview'], ['overview-2-popup', 'A cluster\'s latest saves'], ['overview-3-dark', 'Dark theme'], ['actions-1-tasks', 'Actions: what only you can do'], ['overview-4-empty', 'First-use empty state']] },
-    { bg: 'on-ink', w: ['Lib', 'rary'], tag: 'Library', title: 'Search it, filter it, fix it',
-      text: 'Every save with its title, summary, tags and places. Search across all of it, pick one or several clusters, filter by tag, place or date, add a note, or file a save yourself. Saves we could not sort are not mixed in here: they wait on the Actions tab until you help.',
-      points: [['Search panel', 'words, tag, place and dates in one panel. Tags on a card are clickable.'], ['Cluster tiles', 'select one or several. With several, saves are grouped by the clusters they belong to.'], ['Notes', 'add context to a save and we take another look. Your notes stay private.'], ['Filing by hand', 'put a save in up to five clusters. Fol.io never changes what you chose.'], ['The queue', 'posts we are still working on show as "In the queue".']],
-      slides: [['library-1-list', 'My Library'], ['library-2-filters', 'Filtered to one cluster'], ['library-7-grouped', 'Several clusters, grouped'], ['library-3-note', 'Add a note'], ['library-4-clusters', 'Change clusters'], ['library-6-queue', 'Queued posts']] },
-    { bg: 'on-lav', w: ['Clus', 'ters'], tag: 'Clusters', title: 'One-word clusters you control',
-      text: 'Posts are sorted into one-word clusters like Food, Travel or Tech. A new cluster is created only when nothing fits. Rename them, change the emoji, merge or delete: it is your library.',
-      points: [['Starter set', 'fourteen starter clusters, such as Food, Travel, Fitness and Tech, plus Other and Needs info.'], ['Edit anything', 'rename, pick an emoji, merge two clusters or delete one; its saves are moved, never lost.'], ['Limits', 'up to 40 clusters per person. At the limit new topics go to Other and a task asks you to merge or delete a few.']],
-      slides: [['clusters-1-list', 'Clusters'], ['clusters-2-edit', 'Rename and emoji']] },
-    { bg: 'on-dark', w: ['Set', 'tings'], tag: 'Settings', title: 'Your account and your data',
-      text: 'Theme, password and Instagram username in one place, an install guide for the home screen, and the controls that matter for privacy: download a copy of everything Fol.io holds about you, or delete the account and all of it.',
-      points: [['Theme', 'system, light or dark.'], ['Export', 'a copy of your saves, clusters and notes.'], ['Delete account', 'removes the account and everything in it after a confirmation.']],
-      slides: [['settings-1-account', 'Account and Instagram'], ['settings-2-data', 'Your data']] },
-    { bg: 'on-ink', w: ['Tre', 'nds'], tag: 'Trends', title: 'What you save most, over time', badge: 'To be released', soon: true,
-      text: 'A private view of your own saving habits: topics over time and what you keep coming back to.',
-      points: [['Your own data only', 'trends are about your saves and visible only to you.']] }
+    { tag: 'Set up', title: 'An account and a quick setup',
+      text: 'Sign up with your email, confirm it with a link, then tell us your Instagram username and follow @getfol.io. That is the only thing we ask about you on Instagram. We do not access your Instagram data or account.',
+      points: [['Email confirmation', 'a link in your inbox, with a resend button.'], ['Instagram username', 'so messages sent to the account can be matched to you.'], ['Follow check', 'if you do not follow @getfol.io, Instagram may not deliver your messages.']],
+      slides: [['auth-1-login', 'Sign in'], ['auth-2-signup', 'Create account'], ['setup-1-handle', 'Setup: Instagram username'], ['setup-2-follow', 'Setup: follow @getfol.io']] },
+    { tag: 'Overview', title: 'Your library at a glance',
+      text: 'A search box, one colourful tile per group, and your latest saves. When something needs you, an amber tile comes first.',
+      points: [['Group tiles', 'a colour and emoji per group, with a count of new saves.'], ['Actions', 'open tasks that only you can do.'], ['Recently saved', 'every save, with the groups it was filed under.']],
+      slides: [['overview-1-dashboard', 'Overview'], ['overview-2-popup', 'A group\'s latest saves'], ['overview-3-dark', 'Dark theme'], ['actions-1-tasks', 'Actions'], ['overview-4-empty', 'First-use empty state']] },
+    { tag: 'Library', title: 'Search it, filter it, fix it',
+      text: 'Every save with its title, summary, tags and places. Search across all of it, filter by group, tag, place or date, and add a note of your own.',
+      points: [['Search panel', 'words, tag, place and dates in one place.'], ['Notes', 'add context and we take another look. Notes stay private.'], ['Filing by hand', 'move a save to any group; we never change what you chose.']],
+      slides: [['library-1-list', 'My Library'], ['library-2-filters', 'Filtered to one group'], ['library-7-grouped', 'Several groups'], ['library-3-note', 'Add a note'], ['library-4-clusters', 'Change groups'], ['library-6-queue', 'Queued posts']] },
+    { tag: 'Groups', title: 'One-word groups you control',
+      text: 'Posts are sorted into groups like Food, Travel or Tech. A new group is made only when nothing fits. Rename, re-emoji, merge or delete: it is your library.',
+      points: [['Starter set', 'fourteen groups to begin with.'], ['Edit anything', 'merge or delete a group and its saves are moved, never lost.']],
+      slides: [['clusters-1-list', 'Groups'], ['clusters-2-edit', 'Rename and emoji']] },
+    { tag: 'Settings', title: 'Your account and your data',
+      text: 'Theme, password and Instagram username in one place, plus the controls that matter for privacy.',
+      points: [['Export', 'a copy of your saves, groups and notes.'], ['Delete account', 'removes the account and everything in it, after a confirmation.']],
+      slides: [['settings-1-account', 'Account and Instagram'], ['settings-2-data', 'Your data']] }
   ];
 
   function carousel(f) {
@@ -477,7 +574,7 @@
       f.slides.forEach(function (s) {
         var fig = el('figure', 'slide'), img = new Image();
         img.src = IMG + mode + '/' + s[0] + '.webp'; img.alt = f.tag + ': ' + s[1] + ' (' + mode + ')'; img.loading = 'lazy'; img.decoding = 'async';
-        if (s[2]) { var shot = el('div', 'shot'); shot.append(img, el('div', 'shot-note', '<span class="emo" aria-hidden="true">✅</span><span>' + s[2] + '</span>')); fig.append(shot, el('figcaption', '', s[1])); } else { fig.append(img, el('figcaption', '', s[1])); }
+        fig.append(img, el('figcaption', '', s[1]));
         fig.onclick = function () { openLb(img.src, f.tag + ' — ' + s[1] + ' (' + mode + ')'); };
         t.append(fig);
       });
@@ -486,7 +583,7 @@
     var prev = el('button', 'car-btn prev', '‹'), next = el('button', 'car-btn next', '›');
     prev.type = next.type = 'button'; prev.setAttribute('aria-label', 'Previous'); next.setAttribute('aria-label', 'Next');
     stage.append(prev, next);
-    var dots = el('div', 'dots'); root.append(top, stage, dots);
+    root.append(top, stage);
     var mode = 'mobile';
     function cur() { return tracks[mode]; }
     function slides() { return Array.prototype.slice.call(cur().children); }
@@ -499,12 +596,10 @@
     }
     function go(i) { var s = slides(), sl = s[Math.max(0, Math.min(s.length - 1, i))]; cur().scrollTo({ left: sl.offsetLeft - cur().offsetLeft, behavior: 'smooth' }); }
     function upd() {
-      var i = idx(), t = cur();
-      count.innerHTML = '<b>' + (i + 1) + '</b> / ' + slides().length;
+      var t = cur();
+      count.innerHTML = '<b>' + (idx() + 1) + '</b> / ' + slides().length;
       prev.disabled = t.scrollLeft <= 2; next.disabled = t.scrollLeft >= t.scrollWidth - t.clientWidth - 2;
-      Array.prototype.forEach.call(dots.children, function (d, k) { d.setAttribute('aria-current', String(k === i)); });
     }
-    f.slides.forEach(function (s, k) { var d = el('button'); d.type = 'button'; d.setAttribute('aria-label', 'Go to ' + s[1]); d.onclick = function () { go(k); }; dots.append(d); });
     function setMode(m) {
       mode = m;
       Object.keys(tracks).forEach(function (k) { tracks[k].hidden = k !== m; });
@@ -525,14 +620,40 @@
 
   var host = document.getElementById('tourBlocks');
   FEATURES.forEach(function (f, i) {
-    var s = el('section', 'fx ' + f.bg + (i % 2 ? ' flip' : '')); s.id = 'fx-' + f.tag.toLowerCase();
-    s.append(el('div', 'fx-word', '<span>' + f.w[0] + '</span><span class="out">' + f.w[1] + '</span>'));
+    var s = el('section', 'fx' + (i % 2 ? ' flip' : '')); s.id = 'fx-' + f.tag.toLowerCase().replace(/\s/g, '');
+    s.style.padding = '0';
     var g = el('div', 'fx-grid'), media = el('div', 'fx-media'), text = el('div', 'fx-text');
-    media.append(f.soon ? el('div', 'soon', '<strong>Coming soon</strong>') : carousel(f));
-    text.append(el('p', 'eyebrow', '0' + (i + 1) + ' · ' + f.tag + (f.badge ? '<span class="badge">' + f.badge + '</span>' : '')), el('h3', '', f.title), el('p', '', f.text));
+    media.append(carousel(f));
+    text.append(el('p', 'eyebrow', '0' + (i + 1) + ' · ' + f.tag), el('h3', '', f.title), el('p', '', f.text));
     var ul = el('ul'); f.points.forEach(function (p) { ul.append(el('li', '', '<b>' + p[0] + '</b>, ' + p[1])); }); text.append(ul);
     g.append(media, text); s.append(g); host.append(s);
   });
+
+  /* fit the big wordmark to the content width */
+  var fm = document.getElementById('fmark');
+  function fit() { if (!fm) return; fm.style.fontSize = '100px'; fm.style.width = 'max-content'; var w = fm.scrollWidth; fm.style.width = ''; var avail = fm.parentNode.clientWidth; fm.style.fontSize = (100 * avail / w * .96) + 'px'; }
+  fit(); addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
+  /* tags pop individually */
+  document.querySelectorAll('.tags li').forEach(function (li) { li.classList.add('rv'); });
+  /* stagger children of grids */
+  document.querySelectorAll('.cards, .steps, .tlist, .offers, .shots, .tags, .faq .wrap > div:last-child').forEach(function (g) {
+    Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--d', (i * 0.12) + 's'); });
+  });
+  /* split headings into words that slide up */
+  document.querySelectorAll('h2.rv').forEach(function (h) {
+    if (h.children.length) return;
+    var words = h.textContent.trim().split(/\s+/); h.setAttribute('aria-label', h.textContent.trim()); h.textContent = '';
+    words.forEach(function (w, i) { var o = el('span', 'w'), n = document.createElement('span'); n.textContent = w; n.style.setProperty('--i', i); o.setAttribute('aria-hidden', 'true'); o.append(n); h.append(o, document.createTextNode(' ')); });
+    h.classList.add('split');
+  });
+  /* reveal on scroll */
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
+    rv.forEach(function (n) { io.observe(n); });
+  } else { rv.forEach(function (n) { n.classList.add('in'); }); }
+
 })();
 </script>
 </body>
