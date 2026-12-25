@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fol.io — Never lose a saved reel again</title>
-<meta name="description" content="Fol.io keeps the Instagram reels and posts you send it, understands them and files them into a private library you can search in seconds. Free in early access.">
+<meta name="description" content="Send a reel to Fol.io on Instagram. It files it into collections, makes it searchable, shows what you keep coming back to and lets friends share their finds. Free in early access.">
 <link rel="canonical" href="https://kartikeya-dubey.github.io/folio.html">
 <meta name="theme-color" content="#141530">
 <meta property="og:title" content="Fol.io — Never lose a saved reel again">
-<meta property="og:description" content="Send a reel on Instagram. Fol.io keeps it, files it and makes it searchable. Free in early access.">
+<meta property="og:description" content="Your saved reels, sorted into collections you can search, revisit and share. Free in early access.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kartikeya-dubey.github.io/folio.html">
 <meta property="og:image" content="https://kartikeya-dubey.github.io/folio-og.png">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Fol.io — Never lose a saved reel again">
-<meta name="twitter:description" content="Send a reel on Instagram. Fol.io keeps it, files it and makes it searchable.">
+<meta name="twitter:description" content="Your saved reels, sorted into collections you can search, revisit and share.">
 <meta name="twitter:image" content="https://kartikeya-dubey.github.io/folio-og.png">
 <link rel="icon" href="folio-favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="folio-favicon-32.png">
@@ -136,8 +136,29 @@
   .shot button:hover .phone { transform: translateY(-6px); }
   .shot h3 { font-size: 24px; margin-bottom: 6px; }
   .shot p { font-size: 16px; opacity: .82; max-width: 28ch; margin: 0 auto; }
-  .shot:nth-child(2) { margin-top: 36px; }
-  @media (max-width: 860px) { .shots { grid-template-columns: 1fr; } .shot:nth-child(2) { margin-top: 0; } }
+  .shot { align-content: start; }
+  .shot:nth-child(3n+2) { margin-top: 36px; }
+  @media (max-width: 860px) {
+    .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 20px; margin: 0 calc(var(--gx) * -1); padding: 10px var(--gx) 14px; scrollbar-width: none; }
+    .shots::-webkit-scrollbar { display: none; }
+    .shot { flex: 0 0 min(250px, 72vw); scroll-snap-align: center; } .shot:nth-child(3n+2) { margin-top: 0; }
+    .js .shots .shot.rv { opacity: 1; transform: none; }
+  }
+  .swipe { display: none; font-size: 14px; font-weight: 600; opacity: .7; text-align: center; }
+  @media (max-width: 860px) { .swipe { display: block; } }
+
+  /* share a library */
+  .share { background: var(--lav); color: var(--navy); overflow: clip; }
+  .share .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+  .share h2 { max-width: 14ch; margin-bottom: 20px; }
+  .share ol { margin: 28px 0 0; display: grid; }
+  .share li { display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid rgba(20,21,48,.3); }
+  .share li b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: var(--cream); }
+  .share li h3 { font-size: 21px; margin-bottom: 4px; } .share li p { font-size: 16.5px; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .duo .phone { padding: 8px; border-radius: 34px; } .duo .phone img { border-radius: 27px; }
+  .duo .phone:nth-child(2) { margin-top: 56px; }
+  @media (max-width: 900px) { .share .wrap { grid-template-columns: 1fr; } .duo { max-width: 460px; margin: 0 auto; width: 100%; } }
   .tour { margin-top: clamp(48px, 7vw, 80px); border-top: 1px solid rgba(255,241,220,.22); padding-top: 28px; }
   .tour > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 12px; font: 700 20px var(--f1); }
   .tour > summary::-webkit-details-marker { display: none; }
@@ -239,14 +260,17 @@
 
   footer { background: var(--ink); color: var(--cream); padding: clamp(48px, 6vw, 72px) var(--gx) 0; overflow: clip; }
   .f-in { max-width: var(--max); margin: 0 auto; }
-  .f-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-  .f-top ul { display: grid; gap: 10px; align-content: start; }
+  .f-main { display: grid; grid-template-columns: minmax(0, 62fr) minmax(0, 38fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .f-brand { min-width: 0; }
+  .f-top { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px; align-self: center; }
+  .f-top ul { display: grid; gap: 10px; align-content: start; font-size: 16px; }
   .f-top a { text-decoration: none; opacity: .85; } .f-top a:hover { opacity: 1; color: var(--lav); }
   .f-h { font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; opacity: .55; margin-bottom: 4px; }
-  .f-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; margin-top: clamp(32px, 4vw, 48px); padding-top: 18px; border-top: 1px solid rgba(255,241,220,.25); font-size: 15px; }
-  .f-mark { margin-top: clamp(16px, 3vw, 32px); font: 800 22vw/.82 var(--f1); letter-spacing: -0.05em; white-space: nowrap; width: 100%; padding-bottom: .05em;
+  .f-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; margin-top: clamp(24px, 3vw, 40px); padding: 18px 0 28px; border-top: 1px solid rgba(255,241,220,.25); font-size: 15px; }
+  .f-mark { font: 800 22vw/.82 var(--f1); letter-spacing: -0.05em; white-space: nowrap; width: 100%; padding-bottom: .05em;
     background: linear-gradient(90deg, var(--lav), var(--coral)); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
-  @media (max-width: 640px) { .f-top { grid-template-columns: 1fr 1fr; } .f-top ul:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 1100px) { .f-main { grid-template-columns: 1fr; } .f-top { justify-content: start; gap: 24px 48px; } }
+  @media (max-width: 560px) { .f-top { grid-template-columns: 1fr 1fr; } .f-top ul:last-child { grid-column: 1 / -1; } }
 
   /* motion */
   .bar { position: fixed; z-index: 40; top: 0; left: 0; height: 4px; width: 100%; background: linear-gradient(90deg, var(--lav), var(--coral)); transform: scaleX(0); transform-origin: 0 50%; }
@@ -269,7 +293,7 @@
   .hero .wrap, .close .wrap { position: relative; z-index: 1; } .hero, .close { position: relative; overflow: clip; }
   .blob.b3 { width: 420px; height: 420px; background: var(--lav); top: -10%; right: -6%; opacity: .5; } .blob.b4 { width: 320px; height: 320px; background: var(--cream); bottom: -12%; left: -4%; opacity: .45; animation-delay: -5s; }
   .hero-art { will-change: transform; }
-  .screens { position: relative; border-radius: 34px; overflow: hidden; aspect-ratio: 390/844; background: #000; }
+  .screens { position: relative; border-radius: 34px; overflow: hidden; aspect-ratio: 390/844; background: #fbf5ee; }
   .screens img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; opacity: 0; transform: scale(1.04); transition: opacity .9s ease, transform 1.6s ease; }
   .screens img.on { opacity: 1; transform: none; }
   .nav .btn.sales { animation: ring 2.4s ease-out infinite; }
@@ -288,6 +312,7 @@
   .js .card.rv.in:hover { transform: translateY(-10px) rotate(-.6deg); box-shadow: 0 24px 40px rgba(20,21,48,.22); }
   .js .plan.rv.in:hover { transform: translateY(-8px); box-shadow: 0 30px 50px rgba(0,0,0,.35); }
   .js .steps li.rv.in:hover { transform: translateY(-8px); }
+  .nav ul { white-space: nowrap; }
   .steps img { transition: box-shadow .4s; } .steps li:hover img { box-shadow: 0 22px 36px rgba(20,21,48,.3); }
   .steps figcaption b { transition: transform .4s cubic-bezier(.3,1.6,.5,1), background .3s; } .steps li:hover figcaption b { transform: scale(1.3) rotate(-8deg); background: var(--coral); }
   .shot button { will-change: transform; }
@@ -312,7 +337,8 @@
   <a href="#top" aria-label="Fol.io home"><img src="folio-lockup-dark.png" alt="Fol.io"></a>
   <ul>
     <li><a href="#how">How it works</a></li>
-    <li><a href="#see">See it</a></li>
+    <li><a href="#see">Features</a></li>
+    <li><a href="#share">Sharing</a></li>
     <li><a href="#privacy">Privacy</a></li>
     <li><a href="#access">Get access</a></li>
     <li><a href="#faq">FAQ</a></li>
@@ -328,9 +354,9 @@
     <div class="blob b1" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-copy">
-        <div class="eyebrow">Now in early access · free</div>
+        <div class="eyebrow">Free in early access</div>
         <h1>Never lose a saved reel <span class="grad">again.</span></h1>
-        <p class="lead">Send any reel or post to Fol.io on Instagram. We keep it, understand it and file it into a private library you can search in seconds.</p>
+        <p class="lead">Send any reel or post to Fol.io on Instagram. It lands in a private library, sorted into collections, ready the moment you want that café, recipe or workout again.</p>
         <div class="cta">
           <a class="btn sales" href="mailto:kartikeyadubey1997@outlook.com?subject=Fol.io%20sales%20enquiry&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20talk%20about%20Fol.io.%0A%0AName%3A%20%0ACompany%20(optional)%3A%20%0AWhat%20I%27m%20looking%20for%3A%20%0A">Talk to sales</a>
           <a class="btn ghost" href="https://forms.cloud.microsoft/r/mYv7NbYgfV" target="_blank" rel="noopener">Join early access</a>
@@ -343,9 +369,10 @@
       </div>
       <div class="hero-art">
         <div class="phone"><div class="screens" id="heroScreens">
-          <img class="on" src="images/folio/mobile/overview-1-dashboard.webp" width="780" height="1688" alt="The Fol.io Overview on a phone: search, colourful topic tiles and recently saved posts">
-          <img src="images/folio/mobile/library-1-list.webp" width="780" height="1688" alt="The Fol.io Library on a phone">
-          <img src="images/folio/mobile/clusters-1-list.webp" width="780" height="1688" alt="Fol.io groups on a phone">
+          <img class="on" src="images/folio/mobile/overview.webp" width="780" height="1688" alt="The Fol.io Overview on a phone: recently saved reels, each with a drawn cover">
+          <img src="images/folio/mobile/library.webp" width="780" height="1688" alt="The Fol.io Library on a phone">
+          <img src="images/folio/mobile/collections.webp" width="780" height="1688" alt="Fol.io collections on a phone">
+          <img src="images/folio/mobile/insights.webp" width="780" height="1688" alt="My Insights in Fol.io on a phone">
         </div></div>
         <div class="chip a" aria-hidden="true"><i>✓</i>Saved to your library</div>
         <div class="chip b" aria-hidden="true"><i>✦</i>Filed under Travel</div>
@@ -361,12 +388,12 @@
   <section class="why" id="why">
     <div class="wrap">
       <div class="eyebrow rv">Why Fol.io</div>
-      <h2 class="rv">Saving is easy. Finding it later is the hard part.</h2>
-      <p class="lead rv">Most people have hundreds of saved reels they never open again. Fol.io turns that pile into something you actually use.</p>
+      <h2 class="rv">You saved it. Now actually use it.</h2>
+      <p class="lead rv">The saved folder is where good ideas go quiet. Fol.io turns yours into a library that answers back.</p>
       <div class="cards">
-        <article class="card rv"><div class="num">01</div><h3>Find it in seconds</h3><p>Search by keyword, tag or place instead of scrolling through everything you ever saved.</p></article>
-        <article class="card rv"><div class="num">02</div><h3>Nothing to organise</h3><p>Every save is read and filed into a group like Travel or Food. You never sort a thing by hand.</p></article>
-        <article class="card rv"><div class="num">03</div><h3>Yours alone</h3><p>Your library is private. Download or delete everything whenever you like.</p></article>
+        <article class="card rv"><div class="num">01</div><h3>Found in seconds</h3><p>Search a word, a tag or a place. No more thumbing through months of saves.</p></article>
+        <article class="card rv"><div class="num">02</div><h3>Sorted for you</h3><p>Each save is read and filed into collections like Travel or Food. Move things around whenever you like.</p></article>
+        <article class="card rv"><div class="num">03</div><h3>Back when it matters</h3><p>Older favourites resurface under Worth revisiting, and My Insights shows what you keep coming back to.</p></article>
       </div>
     </div>
   </section>
@@ -375,7 +402,7 @@
     <div class="wrap">
       <div class="how-head rv">
         <div><div class="eyebrow">How it works</div><h2>Four taps. That's all.</h2></div>
-        <p class="lead">Share a reel to Fol.io the same way you would send it to a friend. We take it from there.</p>
+        <p class="lead">Share a reel to Fol.io the way you would send it to a friend. It takes over from there.</p>
       </div>
       <ol class="steps">
         <li class="rv"><figure><img src="images/folio/steps/step-1-share.webp" alt="An Instagram reel with the share button circled" width="420" height="909"><figcaption><b>1</b>Tap share</figcaption></figure></li>
@@ -388,25 +415,46 @@
 
   <section class="see on-dark" id="see">
     <div class="wrap">
-      <div class="eyebrow rv">See it</div>
-      <h2 class="rv">Your whole library, one clear view.</h2>
-      <p class="lead rv">Real screens from the live app, shown with sample data. Tap any screen to enlarge it.</p>
+      <div class="eyebrow rv">What you get</div>
+      <h2 class="rv">A home for everything you save.</h2>
+      <p class="lead rv">Real screens from the app, filled with sample saves. Tap any one to take a closer look.</p>
       <div class="shots" id="shots"></div>
+      <p class="swipe" aria-hidden="true">Swipe to see more →</p>
 
       <details class="tour rv" id="tour">
-        <summary>Explore the full product tour</summary>
+        <summary>Take the full product tour</summary>
         <div class="tour-body" id="tourBlocks"></div>
       </details>
     </div>
   </section>
 
+  <section class="share" id="share">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow rv">Import from others</div>
+        <h2 class="rv">Borrow a friend's best finds.</h2>
+        <p class="lead rv">That friend who always knows the good cafés? Ask for their reels and file them into your own collections.</p>
+        <ol>
+          <li class="rv"><b>1</b><div><h3>Ask</h3><p>Enter their Instagram username. Nothing moves until they say yes.</p></div></li>
+          <li class="rv"><b>2</b><div><h3>They choose</h3><p>Everything or only some collections, once or as they keep saving. Private notes stay private unless they tick the box.</p></div></li>
+          <li class="rv"><b>3</b><div><h3>You file it your way</h3><p>Match their collections to yours, or let Fol.io sort them. Your own saves are never changed.</p></div></li>
+        </ol>
+      </div>
+      <div class="duo rv">
+        <div class="phone"><img src="images/folio/mobile/import-ask.webp" width="780" height="1688" loading="lazy" alt="Asking a friend for their reels by Instagram username"></div>
+        <div class="phone"><img src="images/folio/mobile/import-request.webp" width="780" height="1688" loading="lazy" alt="Choosing what to share when someone asks for your reels"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="trustband" id="privacy">
     <div class="wrap">
-      <div class="side"><div class="eyebrow rv">Privacy</div><h2 class="rv">Built to be trusted.</h2><p class="lead rv">Your library is private and stays yours. Here is exactly what we keep, and what we never touch.</p><div class="cta rv"><a class="btn" href="https://forms.cloud.microsoft/r/mYv7NbYgfV" target="_blank" rel="noopener">Join early access</a></div></div>
+      <div class="side"><div class="eyebrow rv">Privacy</div><h2 class="rv">Built to be trusted.</h2><p class="lead rv">Your library is yours. Here is what we keep, and what we never touch.</p><div class="cta rv"><a class="btn" href="https://forms.cloud.microsoft/r/mYv7NbYgfV" target="_blank" rel="noopener">Join early access</a></div></div>
       <ul class="tlist">
-        <li class="rv"><span class="ic" aria-hidden="true">1</span><div><h3>We keep the meaning, not the media</h3><p>We store the link, the caption and a short summary. We never copy the video, audio or images, so the original stays with its creator.</p></div></li>
+        <li class="rv"><span class="ic" aria-hidden="true">1</span><div><h3>We keep the meaning, not the media</h3><p>We keep the link, the caption and a short summary written by AI. We never copy the video, audio or images, so the original stays with its creator.</p></div></li>
         <li class="rv"><span class="ic" aria-hidden="true">2</span><div><h3>Only your Instagram username</h3><p>That is all we ask about you on Instagram. We do not access your Instagram data or account.</p></div></li>
-        <li class="rv"><span class="ic" aria-hidden="true">3</span><div><h3>Take it or delete it, any time</h3><p>Download a copy of everything, or delete your account and all of it, from your settings.</p></div></li>
+        <li class="rv"><span class="ic" aria-hidden="true">3</span><div><h3>Shared only when you say so</h3><p>Nobody can browse your library. A copy reaches another person only if you approve their request.</p></div></li>
+        <li class="rv"><span class="ic" aria-hidden="true">4</span><div><h3>Take it or delete it, any time</h3><p>Download a copy of everything, or delete your account and all of it, from your settings.</p></div></li>
       </ul>
     </div>
   </section>
@@ -428,7 +476,7 @@
           <div class="tagline">For you</div>
           <h3>Join early access</h3>
           <p>Fol.io is free while we're in early access. Fill in a short form and we'll help you get set up.</p>
-          <ul><li>Save reels and posts in one message</li><li>Automatic sorting you can edit</li><li>Search, notes and filters</li></ul>
+          <ul><li>Save reels and posts in one message</li><li>Collections that sort themselves</li><li>Search, notes and filters</li><li>My Insights and sharing with friends</li></ul>
           <div class="cta"><a class="btn" href="https://forms.cloud.microsoft/r/mYv7NbYgfV" target="_blank" rel="noopener">Join early access</a><a class="link" href="https://folio-phi-hazel.vercel.app" target="_blank" rel="noopener">Already joined? Sign in</a></div>
         </article>
         <article class="plan b rv">
@@ -447,7 +495,9 @@
       <div class="side"><h2 class="rv">Questions, answered.</h2><p class="lead rv">Can't find what you need? Ask us directly.</p><div class="cta rv"><a class="btn sales" href="mailto:kartikeyadubey1997@outlook.com?subject=Fol.io%20sales%20enquiry">Talk to sales</a></div></div>
       <div>
         <details class="q"><summary>Does Fol.io store my videos?</summary><p>No. We keep the link, the caption and a short summary of what the post is about. The original stays on Instagram.</p></details>
-        <details class="q"><summary>Can other people see what I save?</summary><p>No. Your saves, notes and groups are private to you.</p></details>
+        <details class="q"><summary>Where do the pictures on my saves come from?</summary><p>They are drawings Fol.io picks to match what a save is about. They are not frames from the video.</p></details>
+        <details class="q"><summary>Can I get reels from a friend's library?</summary><p>Yes. Ask them by Instagram username. They decide what to share, and you get your own copy to organise.</p></details>
+        <details class="q"><summary>Can other people see what I save?</summary><p>Not unless you choose to share. Another person gets a copy only after you approve their request.</p></details>
         <details class="q"><summary>What does it cost?</summary><p>Nothing while we're in early access. If that changes we will tell you well before it does.</p></details>
         <details class="q"><summary>How do I get started?</summary><p><a class="link" href="https://forms.cloud.microsoft/r/mYv7NbYgfV" target="_blank" rel="noopener">Fill in the short early access form</a> and we'll contact you to help set up your account.</p></details>
         <details class="q"><summary>Who is behind Fol.io?</summary><p>Fol.io is built by Kartikeya Dubey. It grew out of what I learned building <a class="link" href="dexai.html">DexAI</a>, my earlier project. <a class="link" href="index.html">About the developer</a>.</p></details>
@@ -459,7 +509,7 @@
     <div class="blob b3" aria-hidden="true"></div><div class="blob b4" aria-hidden="true"></div>
     <div class="wrap">
       <h2 class="rv">Send it once. Find it forever.</h2>
-      <p class="lead rv">Join early access for free, or talk to us about Fol.io for your team.</p>
+      <p class="lead rv">Join early access for free, or talk to us about Fol.io for your team or community.</p>
       <div class="cta rv">
         <a class="btn sales" href="mailto:kartikeyadubey1997@outlook.com?subject=Fol.io%20sales%20enquiry&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20talk%20about%20Fol.io.%0A%0AName%3A%20%0ACompany%20(optional)%3A%20%0AWhat%20I%27m%20looking%20for%3A%20%0A">Talk to sales</a>
         <a class="btn ghost" href="https://forms.cloud.microsoft/r/mYv7NbYgfV" target="_blank" rel="noopener">Join early access</a>
@@ -472,13 +522,15 @@
 
 <footer>
   <div class="f-in">
+    <div class="f-main">
+      <div class="f-brand"><div class="f-mark" id="fmark" aria-hidden="true">fol.io</div></div>
     <div class="f-top">
-      <ul><li class="f-h">Explore</li><li><a href="#how">How it works</a></li><li><a href="#see">See it</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#faq">FAQ</a></li></ul>
+      <ul><li class="f-h">Explore</li><li><a href="#how">How it works</a></li><li><a href="#see">Features</a></li><li><a href="#share">Sharing</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#faq">FAQ</a></li></ul>
       <ul><li class="f-h">Get started</li><li><a href="https://folio-phi-hazel.vercel.app" target="_blank" rel="noopener">Sign in</a></li><li><a href="https://forms.cloud.microsoft/r/mYv7NbYgfV" target="_blank" rel="noopener">Join early access</a></li><li><a href="mailto:kartikeyadubey1997@outlook.com?subject=Fol.io%20sales%20enquiry">Talk to sales</a></li></ul>
-      <ul><li class="f-h">The developer</li><li><a href="index.html">About the developer</a></li><li><a href="dexai.html">DexAI</a></li><li><a href="mailto:kartikeyadubey1997@outlook.com?subject=Fol.io%20developer%20enquiry">Contact the developer</a></li></ul>
+      <ul><li class="f-h">The developer</li><li><a href="index.html">About developer</a></li><li><a href="dexai.html">DexAI</a></li><li><a href="mailto:kartikeyadubey1997@outlook.com?subject=Fol.io%20developer%20enquiry">Contact developer</a></li></ul>
+    </div>
     </div>
     <div class="f-base"><p>© 2026 Kartikeya Dubey</p><a class="link" href="#top">Back to top ↑</a></div>
-    <div class="f-mark" id="fmark" aria-hidden="true">fol.io</div>
   </div>
 </footer>
 
@@ -496,9 +548,12 @@
 
   /* showcase: three screens */
   var SHOTS = [
-    ['overview-1-dashboard', 'Overview', 'Every topic at a glance, with your latest saves.'],
-    ['library-1-list', 'Library', 'Search, filter and add notes to anything you saved.'],
-    ['clusters-1-list', 'Groups', 'One-word groups like Food and Travel that you control.']
+    ['overview', 'Overview', 'Your latest saves, and older ones worth another look.'],
+    ['library', 'Library', 'Search, filter and add a note to anything you saved.'],
+    ['collections', 'Collections', 'Food, Travel, Tech and more. Rename, merge or make your own.'],
+    ['library-detail', 'Every save', 'A summary, tags, places and your note, with the original a tap away.'],
+    ['activity', 'Activity', 'One place for what needs you and what is still in progress.'],
+    ['insights', 'My Insights', 'The topics, places and habits behind what you save.']
   ];
   var shots = document.getElementById('shots');
   SHOTS.forEach(function (s) {
@@ -523,10 +578,11 @@
     var max = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
     if (still) return;
-    if (art && scrollY < innerHeight * 1.2) art.style.transform = 'translateY(' + (scrollY * 0.12) + 'px)';
+    if (art && innerWidth > 900 && scrollY < innerHeight * 1.2) art.style.transform = 'translateY(' + (scrollY * 0.12) + 'px)';
     pxs.forEach(function (b, i) {
+      if (innerWidth <= 860) { b.style.transform = ''; return; }
       var r = b.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
-      var off = (r.top + r.height / 2 - innerHeight / 2) * (i === 1 ? -0.06 : 0.1);
+      var off = (r.top + r.height / 2 - innerHeight / 2) * (i % 3 === 1 ? -0.04 : 0.04);
       b.style.transform = 'translateY(' + off.toFixed(1) + 'px)';
     });
   }
@@ -542,26 +598,38 @@
 
   /* full tour (collapsed by default) */
   var FEATURES = [
-    { tag: 'Set up', title: 'An account and a quick setup',
-      text: 'Sign up with your email, confirm it with a link, then tell us your Instagram username and follow @getfol.io. That is the only thing we ask about you on Instagram. We do not access your Instagram data or account.',
-      points: [['Email confirmation', 'a link in your inbox, with a resend button.'], ['Instagram username', 'so messages sent to the account can be matched to you.'], ['Follow check', 'if you do not follow @getfol.io, Instagram may not deliver your messages.']],
-      slides: [['auth-1-login', 'Sign in'], ['auth-2-signup', 'Create account'], ['setup-1-handle', 'Setup: Instagram username'], ['setup-2-follow', 'Setup: follow @getfol.io']] },
-    { tag: 'Overview', title: 'Your library at a glance',
-      text: 'A search box, one colourful tile per group, and your latest saves. When something needs you, an amber tile comes first.',
-      points: [['Group tiles', 'a colour and emoji per group, with a count of new saves.'], ['Actions', 'open tasks that only you can do.'], ['Recently saved', 'every save, with the groups it was filed under.']],
-      slides: [['overview-1-dashboard', 'Overview'], ['overview-2-popup', 'A group\'s latest saves'], ['overview-3-dark', 'Dark theme'], ['actions-1-tasks', 'Actions'], ['overview-4-empty', 'First-use empty state']] },
+    { tag: 'Get started', title: 'An account and a short setup',
+      text: 'Sign up with your email, confirm it, add your Instagram username and follow @getfol.io. Then send your first reel.',
+      points: [['One username', 'is all we ask about you on Instagram.'], ['Guided setup', 'each step is checked for you, and you can install the app at the end.']],
+      slides: [['auth-login', 'Sign in'], ['auth-signup', 'Create account'], ['setup', 'Setup']] },
+    { tag: 'Overview', title: 'The first thing you see',
+      text: 'How much you have saved, what is new, what needs you, and a few older saves brought back for another look.',
+      points: [['Worth revisiting', 'older saves chosen by age and your notes, fresh each day.'], ['Search from anywhere', 'results appear as you type.'], ['Light or dark', 'follow your device or pick one.']],
+      slides: [['overview', 'Overview'], ['overview-more', 'Worth revisiting'], ['overview-tasks', 'When something needs you'], ['search', 'Search'], ['overview-dark', 'Dark theme']] },
     { tag: 'Library', title: 'Search it, filter it, fix it',
-      text: 'Every save with its title, summary, tags and places. Search across all of it, filter by group, tag, place or date, and add a note of your own.',
-      points: [['Search panel', 'words, tag, place and dates in one place.'], ['Notes', 'add context and we take another look. Notes stay private.'], ['Filing by hand', 'move a save to any group; we never change what you chose.']],
-      slides: [['library-1-list', 'My Library'], ['library-2-filters', 'Filtered to one group'], ['library-7-grouped', 'Several groups'], ['library-3-note', 'Add a note'], ['library-4-clusters', 'Change groups'], ['library-6-queue', 'Queued posts']] },
-    { tag: 'Groups', title: 'One-word groups you control',
-      text: 'Posts are sorted into groups like Food, Travel or Tech. A new group is made only when nothing fits. Rename, re-emoji, merge or delete: it is your library.',
-      points: [['Starter set', 'fourteen groups to begin with.'], ['Edit anything', 'merge or delete a group and its saves are moved, never lost.']],
-      slides: [['clusters-1-list', 'Groups'], ['clusters-2-edit', 'Rename and emoji']] },
-    { tag: 'Settings', title: 'Your account and your data',
-      text: 'Theme, password and Instagram username in one place, plus the controls that matter for privacy.',
-      points: [['Export', 'a copy of your saves, groups and notes.'], ['Delete account', 'removes the account and everything in it, after a confirmation.']],
-      slides: [['settings-1-account', 'Account and Instagram'], ['settings-2-data', 'Your data']] }
+      text: 'Every save with its title, summary, tags and places. Filter by collection, tag, place, date or only those with your note.',
+      points: [['List or cards', 'whichever reads better to you.'], ['Notes', 'add the context only you know. They stay private.'], ['Filing by hand', 'move a save to any collection.']],
+      slides: [['library', 'List'], ['library-cards', 'Cards'], ['library-filters', 'Filters'], ['library-detail', 'One save']] },
+    { tag: 'Collections', title: 'Sorted on arrival, yours to shape',
+      text: 'New saves are filed as they land. See where they go, then rename, merge or add collections until it feels like your own.',
+      points: [['Up to 40', 'collections, each with its own emoji.'], ['Nothing lost', 'merge or delete a collection and its saves move, not vanish.']],
+      slides: [['collections', 'All collections'], ['collection-open', 'Inside a collection'], ['collection-new', 'New collection']] },
+    { tag: 'Activity', title: 'Know what needs you',
+      text: 'A short list of the few things Fol.io cannot do alone, the work still running, and what has finished.',
+      points: [['Needs attention', 'add a note to a save we could not read, or answer a request.'], ['In progress', 'follow saves being read and imports arriving.']],
+      slides: [['activity', 'Needs attention'], ['activity-progress', 'In progress']] },
+    { tag: 'My Insights', title: 'See what you are really into',
+      text: 'Patterns drawn from your own saves, visible only to you. Look at four weeks, twelve weeks or everything.',
+      points: [['Growing', 'what you are saving more of lately.'], ['Keeps coming back', 'topics, places, brands, products and dishes.'], ['Your rhythm', 'how much you saved week by week.']],
+      slides: [['insights', 'My Insights'], ['insights-more', 'Keeps coming back'], ['insights-rhythm', 'Your rhythm']] },
+    { tag: 'Import from others', title: 'Share libraries, on your terms',
+      text: 'Ask someone for their reels, or approve a request for yours. Each side decides its own part.',
+      points: [['Ask first', 'nothing is shared without a yes.'], ['Map collections', 'choose where their saves land in your library.']],
+      slides: [['import-ask', 'Ask a friend'], ['import-request', 'A request for your reels'], ['import-mapping', 'Choose where they go']] },
+    { tag: 'Settings', title: 'Your account, your data',
+      text: 'Theme, password and Instagram username, your own AI key if you want one, and the controls that matter for privacy.',
+      points: [['Export', 'download a copy of everything.'], ['Delete', 'remove your account and all of it, after a confirmation.']],
+      slides: [['settings-account', 'Settings'], ['settings-ai', 'Use your own AI key'], ['settings-data', 'Your data']] }
   ];
 
   function carousel(f) {
@@ -620,7 +688,7 @@
 
   var host = document.getElementById('tourBlocks');
   FEATURES.forEach(function (f, i) {
-    var s = el('section', 'fx' + (i % 2 ? ' flip' : '')); s.id = 'fx-' + f.tag.toLowerCase().replace(/\s/g, '');
+    var s = el('section', 'fx' + (i % 2 ? ' flip' : '')); s.id = 'fx-' + f.tag.toLowerCase().replace(/\s/g, '-');
     s.style.padding = '0';
     var g = el('div', 'fx-grid'), media = el('div', 'fx-media'), text = el('div', 'fx-text');
     media.append(carousel(f));
@@ -637,7 +705,7 @@
   /* tags pop individually */
   document.querySelectorAll('.tags li').forEach(function (li) { li.classList.add('rv'); });
   /* stagger children of grids */
-  document.querySelectorAll('.cards, .steps, .tlist, .offers, .shots, .tags, .faq .wrap > div:last-child').forEach(function (g) {
+  document.querySelectorAll('.cards, .steps, .share ol, .tlist, .offers, .shots, .tags, .faq .wrap > div:last-child').forEach(function (g) {
     Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty('--d', (i * 0.12) + 's'); });
   });
   /* split headings into words that slide up */
